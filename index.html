@@ -384,7 +384,7 @@
       font-size: 0.82rem; font-weight: 700; display: flex; align-items: center; gap: 8px;
     }
 
-    /* Tarjeta Final Vistosa */
+    /* Tarjeta Final Vistosa & Game Over */
     .result-hero {
       border-radius: 16px; padding: 20px 18px; text-align: center; color: #fff;
       margin-bottom: 16px; position: relative; overflow: hidden;
@@ -396,6 +396,10 @@
     .result-hero.partial {
       background: linear-gradient(135deg, #00205b 0%, #1e40af 60%, #d97706 100%);
       box-shadow: 0 12px 28px rgba(217, 119, 6, 0.25);
+    }
+    .result-hero.gameover {
+      background: linear-gradient(135deg, #450a0a 0%, #991b1b 55%, #dc2626 100%);
+      box-shadow: 0 12px 28px rgba(185, 28, 28, 0.35);
     }
     .result-badge {
       width: 64px; height: 64px; margin: 0 auto 10px; border-radius: 50%;
@@ -880,6 +884,14 @@
     function openZoneModal(zoneId) {
       if (zoneId !== state.semester || state.completed.includes(zoneId)) return;
       const zone = ZONES.find(z => z.id === zoneId);
+
+      // Verifica si el jugador puede pagar al menos la opción más barata
+      const minCost = Math.min(...zone.options.map(o => o.cost));
+      if (state.credits < minCost) {
+        openGameOverModal(zone, minCost);
+        return;
+      }
+
       modalMode = "zone";
       document.getElementById("poi-card").classList.remove("open");
       document.getElementById("modal-eyebrow").textContent = `Semestre ${state.semester} · Proyecto PAP`;
@@ -911,6 +923,56 @@
         card.addEventListener("click", () => applyProject(zone.id, opt));
         grid.appendChild(card);
       });
+      document.getElementById("modal-backdrop").classList.add("open");
+    }
+
+    function openGameOverModal(zone, minCost) {
+      const global = getGlobal();
+      modalMode = "gameover";
+      document.getElementById("poi-card").classList.remove("open");
+      document.getElementById("modal-eyebrow").textContent = "Fin de la partida · Sin presupuesto";
+      document.getElementById("modal-title").textContent = "";
+      document.getElementById("modal-desc").textContent = "";
+      document.getElementById("modal-alert-slot").innerHTML = "";
+      document.getElementById("modal-close").style.display = "none";
+
+      document.getElementById("modal-options").innerHTML = `
+        <div class="result-hero gameover">
+          <div class="result-badge">💸</div>
+          <div style="font-size:1.45rem; font-weight:900;">GAME OVER</div>
+          <div class="result-score-big">${state.credits} cr.</div>
+          <div class="result-sub">
+            Te quedaste sin fondos para financiar <strong>${zone.name}</strong> (la opción más económica cuesta <strong>${minCost} cr.</strong>). Planifica mejor tus créditos en los primeros semestres.
+          </div>
+        </div>
+
+        <div class="result-metrics-grid">
+          <div class="res-metric">
+            <div class="rm-icon">🌿</div>
+            <div class="rm-val">${state.sost}</div>
+            <div class="rm-lbl">Sostenibilidad</div>
+          </div>
+          <div class="res-metric">
+            <div class="rm-icon">🤝</div>
+            <div class="rm-val">${state.soc}</div>
+            <div class="rm-lbl">Social</div>
+          </div>
+          <div class="res-metric">
+            <div class="rm-icon">🏗️</div>
+            <div class="rm-val">${state.viab}</div>
+            <div class="rm-lbl">Viabilidad</div>
+          </div>
+          <div class="res-metric">
+            <div class="rm-icon">📊</div>
+            <div class="rm-val">${global}</div>
+            <div class="rm-lbl">Global</div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("modal-footer").innerHTML = `
+        <button class="btn-primary" type="button" onclick="initGame()">↺ Intentar de nuevo</button>
+      `;
       document.getElementById("modal-backdrop").classList.add("open");
     }
 
@@ -1085,7 +1147,7 @@
 
     function closeModal() {
       document.getElementById("modal-backdrop").classList.remove("open");
-      if (modalMode === "result") {
+      if (modalMode === "result" || modalMode === "gameover") {
         document.getElementById("modal-footer").innerHTML = `<button class="btn-secondary" id="modal-back" type="button">← Volver al mapa</button>`;
         document.getElementById("modal-back").addEventListener("click", closeModal);
       }
@@ -1133,7 +1195,9 @@
     });
 
     document.getElementById("btn-reset").addEventListener("click", initGame);
-    document.getElementById("modal-close").addEventListener("click", () => { if (modalMode !== "event") closeModal(); });
+    document.getElementById("modal-close").addEventListener("click", () => {
+      if (modalMode !== "event" && modalMode !== "gameover") closeModal();
+    });
     document.getElementById("modal-back").addEventListener("click", closeModal);
     document.getElementById("credit-alert-ok").addEventListener("click", closeCreditAlert);
     document.getElementById("credit-alert-backdrop").addEventListener("click", e => {
@@ -1147,7 +1211,7 @@
           return;
         }
         document.getElementById("poi-card").classList.remove("open");
-        if (modalMode && modalMode !== "event") closeModal();
+        if (modalMode && modalMode !== "event" && modalMode !== "gameover") closeModal();
       }
     });
 
