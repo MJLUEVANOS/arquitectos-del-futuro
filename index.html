@@ -836,7 +836,7 @@
     ];
 
     // =========================================================
-    // MOTOR DE AUDIO (Web Audio API - sin archivos externos)
+    // MOTOR DE AUDIO ENERGÉTICO (Web Audio API)
     // =========================================================
     let audioCtx = null;
     let audioEnabled = true;
@@ -868,18 +868,18 @@
     function playWaterSound() {
       if (!ensureAudio()) return;
       const src = audioCtx.createBufferSource();
-      src.buffer = createNoiseBuffer(1.8);
+      src.buffer = createNoiseBuffer(1.6);
       const filter = audioCtx.createBiquadFilter();
       filter.type = "bandpass";
       filter.frequency.setValueAtTime(750, audioCtx.currentTime);
-      filter.frequency.exponentialRampToValueAtTime(1150, audioCtx.currentTime + 0.9);
-      filter.frequency.exponentialRampToValueAtTime(600, audioCtx.currentTime + 1.8);
+      filter.frequency.exponentialRampToValueAtTime(1250, audioCtx.currentTime + 0.8);
+      filter.frequency.exponentialRampToValueAtTime(600, audioCtx.currentTime + 1.6);
       filter.Q.value = 1.6;
 
       const gain = audioCtx.createGain();
       gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-      gain.gain.linearRampToValueAtTime(0.11, audioCtx.currentTime + 0.3);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.8);
+      gain.gain.linearRampToValueAtTime(0.11, audioCtx.currentTime + 0.25);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.6);
 
       src.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
       src.start();
@@ -888,23 +888,23 @@
     function playLeavesWindSound() {
       if (!ensureAudio()) return;
       const src = audioCtx.createBufferSource();
-      src.buffer = createNoiseBuffer(2.0);
+      src.buffer = createNoiseBuffer(1.8);
       const filter = audioCtx.createBiquadFilter();
       filter.type = "lowpass";
-      filter.frequency.setValueAtTime(380, audioCtx.currentTime);
-      filter.frequency.exponentialRampToValueAtTime(920, audioCtx.currentTime + 1.0);
-      filter.frequency.exponentialRampToValueAtTime(320, audioCtx.currentTime + 2.0);
+      filter.frequency.setValueAtTime(400, audioCtx.currentTime);
+      filter.frequency.exponentialRampToValueAtTime(980, audioCtx.currentTime + 0.9);
+      filter.frequency.exponentialRampToValueAtTime(320, audioCtx.currentTime + 1.8);
 
       const gain = audioCtx.createGain();
       gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-      gain.gain.linearRampToValueAtTime(0.09, audioCtx.currentTime + 0.45);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 2.0);
+      gain.gain.linearRampToValueAtTime(0.09, audioCtx.currentTime + 0.35);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.8);
 
       src.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
       src.start();
     }
 
-    function playTone(freq, duration = 0.22, type = "sine", vol = 0.08, delay = 0) {
+    function playTone(freq, duration = 0.2, type = "sine", vol = 0.08, delay = 0) {
       if (!ensureAudio()) return;
       const t = audioCtx.currentTime + delay;
       const osc = audioCtx.createOscillator();
@@ -912,64 +912,123 @@
       osc.type = type;
       osc.frequency.setValueAtTime(freq, t);
       gain.gain.setValueAtTime(0.001, t);
-      gain.gain.linearRampToValueAtTime(vol, t + 0.02);
+      gain.gain.linearRampToValueAtTime(vol, t + 0.015);
       gain.gain.exponentialRampToValueAtTime(0.001, t + duration);
       osc.connect(gain); gain.connect(audioCtx.destination);
       osc.start(t);
-      osc.stop(t + duration + 0.05);
+      osc.stop(t + duration + 0.04);
+    }
+
+    function playKick(delay = 0, vol = 0.14) {
+      if (!ensureAudio()) return;
+      const t = audioCtx.currentTime + delay;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(140, t);
+      osc.frequency.exponentialRampToValueAtTime(42, t + 0.12);
+      gain.gain.setValueAtTime(vol, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(t);
+      osc.stop(t + 0.15);
+    }
+
+    function playHiHat(delay = 0, vol = 0.03) {
+      if (!ensureAudio()) return;
+      const t = audioCtx.currentTime + delay;
+      const src = audioCtx.createBufferSource();
+      src.buffer = createNoiseBuffer(0.05);
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "highpass";
+      filter.frequency.value = 6500;
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(vol, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.045);
+      src.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
+      src.start(t);
     }
 
     const SFX = {
-      click: () => playTone(520, 0.09, "triangle", 0.05),
-      poi: () => { playTone(660, 0.14, "sine", 0.06); playTone(880, 0.18, "sine", 0.05, 0.07); },
+      click: () => playTone(620, 0.07, "square", 0.03),
+      poi: () => {
+        playTone(660, 0.12, "triangle", 0.06, 0);
+        playTone(990, 0.16, "triangle", 0.05, 0.06);
+      },
       build: () => {
-        playTone(440, 0.16, "triangle", 0.07, 0);
-        playTone(554.37, 0.16, "triangle", 0.07, 0.08);
-        playTone(659.25, 0.28, "triangle", 0.08, 0.16);
+        const arp = [523.25, 659.25, 783.99, 1046.50];
+        arp.forEach((f, i) => {
+          playTone(f, 0.22, "sawtooth", 0.035, i * 0.06);
+          playTone(f * 2, 0.16, "triangle", 0.025, i * 0.06 + 0.02);
+        });
+        playKick(0.18, 0.16);
+        playTone(1046.5, 0.45, "triangle", 0.07, 0.24);
       },
       zone1: () => playWaterSound(),
       zone2: () => playLeavesWindSound(),
       zone3: () => {
-        playTone(880, 0.35, "sine", 0.06, 0);
-        playTone(1174.66, 0.4, "sine", 0.05, 0.1);
-        playTone(1318.51, 0.45, "sine", 0.04, 0.2);
+        playTone(880, 0.3, "triangle", 0.06, 0);
+        playTone(1174.66, 0.35, "triangle", 0.05, 0.08);
+        playTone(1318.51, 0.4, "sine", 0.05, 0.16);
       },
       zone4: () => {
-        playTone(392, 0.12, "triangle", 0.06, 0);
-        playTone(523.25, 0.22, "triangle", 0.07, 0.1);
+        playTone(392, 0.12, "sawtooth", 0.04, 0);
+        playTone(523.25, 0.22, "triangle", 0.06, 0.09);
       },
       error: () => {
-        playTone(240, 0.18, "sawtooth", 0.045, 0);
-        playTone(180, 0.26, "sawtooth", 0.045, 0.14);
+        playTone(220, 0.16, "sawtooth", 0.045, 0);
+        playTone(165, 0.25, "sawtooth", 0.045, 0.13);
       },
       win: () => {
-        const notes = [523.25, 659.25, 783.99, 1046.5];
-        notes.forEach((f, i) => playTone(f, 0.32, "triangle", 0.07, i * 0.12));
+        const melody = [
+          { f: 523.25, d: 0.14, t: 0.00 },
+          { f: 659.25, d: 0.14, t: 0.11 },
+          { f: 783.99, d: 0.14, t: 0.22 },
+          { f: 1046.5, d: 0.22, t: 0.33 },
+          { f: 783.99, d: 0.14, t: 0.52 },
+          { f: 1046.5, d: 0.65, t: 0.66 }
+        ];
+        melody.forEach(n => {
+          playTone(n.f, n.d, "sawtooth", 0.04, n.t);
+          playTone(n.f, n.d + 0.08, "triangle", 0.06, n.t);
+        });
+        playKick(0.33, 0.18);
+        playKick(0.66, 0.22);
+        [523.25, 659.25, 783.99, 1046.5].forEach(f => {
+          playTone(f, 0.85, "triangle", 0.045, 0.66);
+        });
       },
       gameover: () => {
         const notes = [330, 293.66, 261.63, 196];
-        notes.forEach((f, i) => playTone(f, 0.35, "triangle", 0.06, i * 0.18));
+        notes.forEach((f, i) => playTone(f, 0.32, "sawtooth", 0.045, i * 0.16));
       }
     };
 
-    const BGM_CHORDS = [
-      [261.63, 329.63, 392.00], // C
-      [220.00, 261.63, 329.63], // Am
-      [174.61, 220.00, 261.63], // F
-      [196.00, 246.94, 293.66]  // G
+    const BGM_BASS = [130.81, 130.81, 110.00, 110.00, 174.61, 174.61, 196.00, 196.00];
+    const BGM_ARP = [
+      523.25, 659.25, 783.99, 659.25,
+      440.00, 523.25, 659.25, 523.25,
+      349.23, 440.00, 523.25, 659.25,
+      392.00, 493.88, 587.33, 783.99
     ];
-    let chordStep = 0;
+    let step = 0;
 
     function startBGM() {
       if (bgmInterval || !audioEnabled) return;
       bgmInterval = setInterval(() => {
         if (!audioEnabled || !audioCtx || audioCtx.state !== "running") return;
-        const chord = BGM_CHORDS[chordStep % BGM_CHORDS.length];
-        chord.forEach((freq, i) => {
-          playTone(freq, 2.1, "sine", 0.022, i * 0.08);
-        });
-        chordStep++;
-      }, 2400);
+
+        if (step % 2 === 0) playKick(0, 0.085);
+        playHiHat(0, step % 2 === 0 ? 0.018 : 0.028);
+
+        const bassNote = BGM_BASS[Math.floor(step / 2) % BGM_BASS.length];
+        playTone(bassNote, 0.19, "triangle", 0.045, 0);
+
+        const arpNote = BGM_ARP[step % BGM_ARP.length];
+        playTone(arpNote, 0.15, "square", 0.016, 0);
+
+        step++;
+      }, 230);
     }
 
     function stopBGM() {
@@ -1399,58 +1458,4 @@
         card.classList.add("open");
       });
     });
-    document.getElementById("poi-close").addEventListener("click", () => {
-      document.getElementById("poi-card").classList.remove("open");
-    });
-
-    const compareRange = document.getElementById("compare-range");
-    compareRange.addEventListener("input", () => {
-      const val = compareRange.value;
-      document.getElementById("layer-compare").style.clipPath = `inset(0 ${100 - val}% 0 0)`;
-      document.getElementById("compare-line").style.left = `${val}%`;
-    });
-
-    document.getElementById("btn-compare").addEventListener("click", () => {
-      SFX.click();
-      isComparing = !isComparing;
-      document.getElementById("map-stage").classList.toggle("comparing", isComparing);
-      document.getElementById("btn-compare").classList.toggle("active", isComparing);
-    });
-
-    document.getElementById("btn-toggle-view").addEventListener("click", () => {
-      SFX.click();
-      forceFullRealistic = !forceFullRealistic;
-      const btn = document.getElementById("btn-toggle-view");
-      btn.textContent = forceFullRealistic ? "Vista Progresiva" : "Ver Todo Arreglado";
-      btn.classList.toggle("active", forceFullRealistic);
-      updateUI();
-    });
-
-    document.getElementById("btn-reset").addEventListener("click", () => {
-      SFX.click();
-      initGame();
-    });
-    document.getElementById("modal-close").addEventListener("click", () => {
-      if (modalMode !== "event" && modalMode !== "gameover") closeModal();
-    });
-    document.getElementById("modal-back").addEventListener("click", closeModal);
-    document.getElementById("credit-alert-ok").onclick = closeCreditAlert;
-    document.getElementById("credit-alert-backdrop").addEventListener("click", e => {
-      if (e.target.id === "credit-alert-backdrop" && modalMode !== "gameover") closeCreditAlert();
-    });
-
-    document.addEventListener("keydown", e => {
-      if (e.key === "Escape") {
-        if (document.getElementById("credit-alert-backdrop").classList.contains("open")) {
-          if (modalMode !== "gameover") closeCreditAlert();
-          return;
-        }
-        document.getElementById("poi-card").classList.remove("open");
-        if (modalMode && modalMode !== "event" && modalMode !== "gameover") closeModal();
-      }
-    });
-
-    initGame();
-  </script>
-</body>
-</html>
+    document.getElementById("poi
