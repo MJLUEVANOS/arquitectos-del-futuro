@@ -111,11 +111,8 @@
       object-fit: cover; object-position: center; pointer-events: none;
     }
     /* Capa base: imagen real descuidada (mapa_antes.jpg) sin filtro */
-    .layer-antes {
-      z-index: 1;
-      filter: none;
-      transition: opacity 0.6s ease;
-    }
+    .layer-antes { z-index: 1; filter: none; transition: opacity 0.6s ease; }
+
     /* Capa superior: imagen arreglada (mapa.jpg) revelada por cuadrantes */
     .layer-real-wrap { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
     .layer-real-zone {
@@ -375,6 +372,52 @@
       color: #fff; border: none; border-radius: 10px; padding: 10px 18px; font-size: 0.88rem; font-weight: 800; cursor: pointer;
     }
 
+    /* Tarjeta Final Vistosa (Resultado / Certificado) */
+    .result-hero {
+      border-radius: 16px; padding: 20px 18px; text-align: center; color: #fff;
+      margin-bottom: 16px; position: relative; overflow: hidden;
+    }
+    .result-hero.win {
+      background: linear-gradient(135deg, #00205b 0%, #0d9488 60%, #10b981 100%);
+      box-shadow: 0 12px 28px rgba(16, 185, 129, 0.28);
+    }
+    .result-hero.partial {
+      background: linear-gradient(135deg, #00205b 0%, #1e40af 60%, #d97706 100%);
+      box-shadow: 0 12px 28px rgba(217, 119, 6, 0.25);
+    }
+    .result-badge {
+      width: 64px; height: 64px; margin: 0 auto 10px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18); border: 2px solid rgba(255, 255, 255, 0.55);
+      display: grid; place-items: center; font-size: 2rem; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    }
+    .result-score-big { font-size: 2.6rem; font-weight: 900; line-height: 1; margin: 6px 0 4px; letter-spacing: -0.02em; }
+    .result-sub { font-size: 0.86rem; opacity: 0.92; max-width: 480px; margin: 0 auto; line-height: 1.45; }
+
+    .result-metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+    .res-metric {
+      background: #f8fafc; border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 8px; text-align: center;
+    }
+    .res-metric .rm-icon { font-size: 1.2rem; margin-bottom: 2px; }
+    .res-metric .rm-val { font-size: 1.25rem; font-weight: 900; color: var(--iteso-navy); }
+    .res-metric .rm-lbl { font-size: 0.72rem; font-weight: 700; color: var(--ink-soft); }
+    .res-metric .rm-tag {
+      display: inline-block; margin-top: 4px; font-size: 0.65rem; font-weight: 800; padding: 2px 6px; border-radius: 99px;
+    }
+    .rm-tag.ok { background: #dcfce7; color: #166534; }
+    .rm-tag.warn { background: #fee2e2; color: #991b1b; }
+
+    .result-summary-list {
+      background: #f8fafc; border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px 14px; display: grid; gap: 7px; font-size: 0.82rem;
+    }
+    .result-summary-title {
+      font-size: 0.74rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--iteso-navy); margin-bottom: 2px;
+    }
+    .res-item { display: flex; justify-content: space-between; align-items: center; color: var(--ink-soft); gap: 10px; }
+    .res-item strong { color: var(--iteso-navy); text-align: right; }
+
     @media (max-width: 768px) {
       .hud { padding: 10px 12px; }
       .workspace { padding: 0 10px; }
@@ -382,6 +425,7 @@
       .alert-pin { width: 34px; height: 34px; font-size: 1.2rem; }
       .poi-dot { width: 24px; height: 24px; font-size: 0.72rem; }
       .map-badge, .btn-toggle { font-size: 0.7rem; padding: 5px 10px; }
+      .result-metrics-grid { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
@@ -448,7 +492,6 @@
 
         <!-- Capa 2.5: ANIMACIONES VIVAS POR ZONA -->
         <div class="fx-layer">
-          <!-- FX 1: Agua corriendo en el Arroyo -->
           <div class="fx-zone" id="fx-zone-1">
             <svg class="river-svg" viewBox="0 0 1000 562.5" preserveAspectRatio="none">
               <path class="water-flow slow" d="M 95 255 Q 155 290, 210 340 T 325 435 T 445 510" />
@@ -461,7 +504,6 @@
             </svg>
           </div>
 
-          <!-- FX 2: Pétalos de jacaranda en la Plaza Central -->
           <div class="fx-zone" id="fx-zone-2">
             <span class="petal" style="left:38%; top:42%; animation-duration:5.2s; animation-delay:0s;"></span>
             <span class="petal" style="left:43%; top:39%; animation-duration:6.1s; animation-delay:-2s;"></span>
@@ -470,14 +512,12 @@
             <span class="petal" style="left:41%; top:47%; animation-duration:6.4s; animation-delay:-4s;"></span>
           </div>
 
-          <!-- FX 3: Destellos solares en Escuela y Centro Comunitario -->
           <div class="fx-zone" id="fx-zone-3">
             <span class="solar-pulse" style="left:58%; top:24%; animation-delay:0s;"></span>
             <span class="solar-pulse" style="left:65%; top:22%; animation-delay:1.1s;"></span>
             <span class="solar-pulse" style="left:71%; top:27%; animation-delay:0.6s;"></span>
           </div>
 
-          <!-- FX 4: Flujo de movilidad en Calle Principal -->
           <div class="fx-zone" id="fx-zone-4">
             <svg class="traffic-svg" viewBox="0 0 1000 562.5" preserveAspectRatio="none">
               <path class="traffic-dot" d="M 605 320 L 895 450" />
@@ -486,7 +526,7 @@
           </div>
         </div>
 
-        <!-- Capa 3: Comparador Antes / Después (desliza mapa.jpg sobre mapa_antes.jpg) -->
+        <!-- Capa 3: Comparador Antes / Después -->
         <img src="mapa.jpg" alt="" class="layer-img layer-compare" id="layer-compare" />
         <div class="compare-line" id="compare-line"><div class="compare-handle">⇆</div></div>
         <input type="range" min="0" max="100" value="50" class="compare-range" id="compare-range" aria-label="Comparar antes y después" />
@@ -647,7 +687,7 @@
     let modalMode = null;
 
     function initGame() {
-      state = { semester: 1, credits: 100, sost: 50, soc: 50, viab: 50, completed: [] };
+      state = { semester: 1, credits: 100, sost: 50, soc: 50, viab: 50, completed: [], choices: {} };
       forceFullRealistic = false;
       isComparing = false;
       document.getElementById("map-stage").classList.remove("comparing");
@@ -760,6 +800,7 @@
       state.soc = clamp(state.soc + opt.delta.soc);
       state.viab = clamp(state.viab + opt.delta.viab);
       state.completed.push(zoneId);
+      state.choices[zoneId] = opt.name;
       closeModal();
       updateUI();
 
@@ -815,27 +856,69 @@
     function openResultModal() {
       const global = getGlobal();
       const won = global >= 75 && state.sost >= 40 && state.soc >= 40 && state.viab >= 40;
+      const tier = won
+        ? { cls: "win", icon: "🏆", title: "¡Arquitecto del Futuro!", eyebrow: "Misión Cumplida · Nivel Ejemplar", msg: "Lograste transformar Mirador del Sur de una zona descuidada a una comunidad sustentable, viva y equilibrada." }
+        : global >= 60
+        ? { cls: "partial", icon: "✨", title: "Transformación en Marcha", eyebrow: "Evaluación Final · Nivel Intermedio", msg: "Lograste avances importantes en la colonia, aunque aún queda espacio para equilibrar los tres indicadores (meta: Global ≥ 75 y cada uno ≥ 40)." }
+        : { cls: "partial", icon: "⚠️", title: "Transformación Parcial", eyebrow: "Evaluación Final · Requiere Revisión", msg: "La colonia mejoró en algunos frentes, pero requiere una estrategia PAP más balanceada para alcanzar la meta." };
+
       modalMode = "result";
-      document.getElementById("modal-eyebrow").textContent = "Evaluación Final · Semestre 4";
-      document.getElementById("modal-title").textContent = won ? "🏆 ¡Mirador del Sur Transformado!" : "⚠️ Transformación Parcial";
-      document.getElementById("modal-desc").textContent = won
-        ? `Lograste un Bienestar Global de ${global} puntos manteniendo todos los indicadores equilibrados.`
-        : `Alcanzaste un Bienestar Global de ${global} puntos (meta: ≥ 75 con cada indicador ≥ 40).`;
+      document.getElementById("modal-eyebrow").textContent = tier.eyebrow;
+      document.getElementById("modal-title").textContent = "";
+      document.getElementById("modal-desc").textContent = "";
       document.getElementById("modal-close").style.display = "block";
       document.getElementById("modal-back").style.display = "none";
 
+      const tag = (v, min = 40) => v >= min ? `<span class="rm-tag ok">✓ Meta</span>` : `<span class="rm-tag warn">! Bajo</span>`;
+
       document.getElementById("modal-options").innerHTML = `
-        <div class="option-card" style="cursor:default; background:#f8fafc;">
-          <div class="deltas" style="justify-content:center; gap:10px;">
-            <span class="delta pos">Bienestar Global: ${global}</span>
-            <span class="delta">Sostenibilidad: ${state.sost}</span>
-            <span class="delta">Social: ${state.soc}</span>
-            <span class="delta">Viabilidad: ${state.viab}</span>
-            <span class="delta">Créditos restantes: ${state.credits}</span>
+        <div class="result-hero ${tier.cls}">
+          <div class="result-badge">${tier.icon}</div>
+          <div style="font-size:1.35rem; font-weight:900;">${tier.title}</div>
+          <div class="result-score-big">${global} / 100</div>
+          <div class="result-sub">${tier.msg}</div>
+        </div>
+
+        <div class="result-metrics-grid">
+          <div class="res-metric">
+            <div class="rm-icon">🌿</div>
+            <div class="rm-val">${state.sost}</div>
+            <div class="rm-lbl">Sostenibilidad</div>
+            ${tag(state.sost)}
+          </div>
+          <div class="res-metric">
+            <div class="rm-icon">🤝</div>
+            <div class="rm-val">${state.soc}</div>
+            <div class="rm-lbl">Social</div>
+            ${tag(state.soc)}
+          </div>
+          <div class="res-metric">
+            <div class="rm-icon">🏗️</div>
+            <div class="rm-val">${state.viab}</div>
+            <div class="rm-lbl">Viabilidad</div>
+            ${tag(state.viab)}
+          </div>
+          <div class="res-metric">
+            <div class="rm-icon">🪙</div>
+            <div class="rm-val">${state.credits}</div>
+            <div class="rm-lbl">Créditos</div>
+            <span class="rm-tag ok">Restantes</span>
           </div>
         </div>
+
+        <div class="result-summary-list">
+          <div class="result-summary-title">Decisiones PAP aplicadas (4 semestres)</div>
+          <div class="res-item"><span>1. Zona del Arroyo</span><strong>${state.choices[1] || "✓ Restaurada"}</strong></div>
+          <div class="res-item"><span>2. Plaza Central</span><strong>${state.choices[2] || "✓ Reactivada"}</strong></div>
+          <div class="res-item"><span>3. Escuela y Centro</span><strong>${state.choices[3] || "✓ Equipada"}</strong></div>
+          <div class="res-item"><span>4. Calle Principal</span><strong>${state.choices[4] || "✓ Renovada"}</strong></div>
+        </div>
       `;
-      document.getElementById("modal-footer").innerHTML = `<button class="btn-primary" type="button" onclick="initGame()">↺ Jugar de nuevo</button>`;
+
+      document.getElementById("modal-footer").innerHTML = `
+        <button class="btn-secondary" type="button" onclick="closeModal()">👀 Ver mapa final</button>
+        <button class="btn-primary" type="button" onclick="initGame()">↺ Jugar de nuevo</button>
+      `;
       document.getElementById("modal-backdrop").classList.add("open");
     }
 
