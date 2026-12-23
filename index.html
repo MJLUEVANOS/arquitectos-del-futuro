@@ -110,10 +110,13 @@
       position: absolute; inset: 0; width: 100%; height: 100%;
       object-fit: cover; object-position: center; pointer-events: none;
     }
-    .layer-sketch {
-      z-index: 1; filter: grayscale(100%) contrast(1.18) brightness(1.06) sepia(10%);
+    /* Capa base: imagen real descuidada (mapa_antes.jpg) sin filtro */
+    .layer-antes {
+      z-index: 1;
+      filter: none;
       transition: opacity 0.6s ease;
     }
+    /* Capa superior: imagen arreglada (mapa.jpg) revelada por cuadrantes */
     .layer-real-wrap { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
     .layer-real-zone {
       position: absolute; inset: 0; width: 100%; height: 100%;
@@ -130,57 +133,36 @@
     /* =========================================
        CAPA DE ANIMACIONES AMBIENTALES (VIVA)
        ========================================= */
-    .fx-layer {
-      position: absolute; inset: 0; z-index: 5; pointer-events: none;
-    }
-    .fx-zone {
-      position: absolute; inset: 0; opacity: 0;
-      transition: opacity 1s ease;
-    }
+    .fx-layer { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+    .fx-zone { position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease; }
     .fx-zone.active { opacity: 1; }
 
-    /* 1. Agua corriendo en el arroyo (SVG animado) */
-    .river-svg {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-    }
+    /* 1. Agua corriendo en el arroyo */
+    .river-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
     .water-flow {
-      fill: none;
-      stroke: rgba(224, 247, 255, 0.82);
-      stroke-width: 3.5;
-      stroke-linecap: round;
-      stroke-dasharray: 22 28;
+      fill: none; stroke: rgba(224, 247, 255, 0.82); stroke-width: 3.5;
+      stroke-linecap: round; stroke-dasharray: 22 28;
       animation: riverFlow 2.6s linear infinite;
       filter: drop-shadow(0 0 4px rgba(56, 189, 248, 0.7));
     }
     .water-flow.slow {
-      stroke: rgba(125, 211, 252, 0.55);
-      stroke-width: 6;
-      stroke-dasharray: 38 42;
-      animation: riverFlow 4.2s linear infinite;
+      stroke: rgba(125, 211, 252, 0.55); stroke-width: 6;
+      stroke-dasharray: 38 42; animation: riverFlow 4.2s linear infinite;
     }
-    .water-sparkle {
-      fill: #ffffff;
-      opacity: 0;
-      animation: sparkle 2.4s ease-in-out infinite;
-    }
-    @keyframes riverFlow {
-      from { stroke-dashoffset: 100; }
-      to { stroke-dashoffset: 0; }
-    }
+    .water-sparkle { fill: #ffffff; opacity: 0; animation: sparkle 2.4s ease-in-out infinite; }
+    @keyframes riverFlow { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
     @keyframes sparkle {
       0%, 100% { opacity: 0; transform: scale(0.5); }
       50% { opacity: 0.95; transform: scale(1.25); }
     }
 
-    /* 2. Pétalos de jacaranda cayendo en la Plaza Central */
+    /* 2. Pétalos de jacaranda en la Plaza Central */
     .petal {
-      position: absolute;
-      width: 9px; height: 6px;
+      position: absolute; width: 9px; height: 6px;
       border-radius: 60% 0 60% 0;
       background: linear-gradient(135deg, #c084fc, #8b5cf6);
       box-shadow: 0 2px 6px rgba(139, 92, 246, 0.45);
-      opacity: 0.85;
-      animation: petalFall linear infinite;
+      opacity: 0.85; animation: petalFall linear infinite;
     }
     @keyframes petalFall {
       0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
@@ -189,11 +171,9 @@
       100% { transform: translate(42px, 110px) rotate(320deg); opacity: 0; }
     }
 
-    /* 3. Destellos solares en la Escuela y Centro Comunitario */
+    /* 3. Destellos solares en Escuela */
     .solar-pulse {
-      position: absolute;
-      width: 14px; height: 14px;
-      border-radius: 50%;
+      position: absolute; width: 14px; height: 14px; border-radius: 50%;
       background: radial-gradient(circle, #fef08a 0%, rgba(250, 204, 21, 0.6) 45%, transparent 75%);
       animation: solarGlint 2.8s ease-in-out infinite;
     }
@@ -202,29 +182,17 @@
       50% { transform: scale(1.9); opacity: 1; }
     }
 
-    /* 4. Luces de movilidad fluyendo en la Calle Principal */
+    /* 4. Luces de movilidad en Calle Principal */
     .traffic-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
     .traffic-dot {
-      fill: none;
-      stroke: rgba(254, 240, 138, 0.92);
-      stroke-width: 4;
-      stroke-linecap: round;
-      stroke-dasharray: 10 80;
+      fill: none; stroke: rgba(254, 240, 138, 0.92); stroke-width: 4;
+      stroke-linecap: round; stroke-dasharray: 10 80;
       animation: trafficMove 3.8s linear infinite;
       filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.9));
     }
-    .traffic-dot.rev {
-      stroke: rgba(255, 255, 255, 0.85);
-      animation: trafficMoveRev 4.4s linear infinite;
-    }
-    @keyframes trafficMove {
-      from { stroke-dashoffset: 90; }
-      to { stroke-dashoffset: 0; }
-    }
-    @keyframes trafficMoveRev {
-      from { stroke-dashoffset: 0; }
-      to { stroke-dashoffset: 90; }
-    }
+    .traffic-dot.rev { stroke: rgba(255, 255, 255, 0.85); animation: trafficMoveRev 4.4s linear infinite; }
+    @keyframes trafficMove { from { stroke-dashoffset: 90; } to { stroke-dashoffset: 0; } }
+    @keyframes trafficMoveRev { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 90; } }
 
     /* Comparador Antes / Después */
     .layer-compare { z-index: 6; clip-path: inset(0 50% 0 0); opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
@@ -466,10 +434,10 @@
   <main class="workspace">
     <section class="map-frame">
       <div class="map-stage" id="map-stage">
-        <!-- Capa 1: Base boceto -->
-        <img src="mapa.jpg" alt="Mirador del Sur - Boceto" class="layer-img layer-sketch" />
+        <!-- Capa 1: Base real descuidada (mapa_antes.jpg) -->
+        <img src="mapa_antes.jpg" alt="Mirador del Sur - Antes (zona descuidada)" class="layer-img layer-antes" />
 
-        <!-- Capa 2: Cuadrantes realistas progresivos -->
+        <!-- Capa 2: Cuadrantes arreglados (mapa.jpg) revelados progresivamente -->
         <div class="layer-real-wrap">
           <img src="mapa.jpg" alt="" class="layer-real-zone" id="real-zone-1" />
           <img src="mapa.jpg" alt="" class="layer-real-zone" id="real-zone-2" />
@@ -478,7 +446,7 @@
           <img src="mapa.jpg" alt="" class="layer-real-zone" id="real-zone-full" />
         </div>
 
-        <!-- Capa 2.5: ANIMACIONES VIVAS POR ZONA (se activan al colorear) -->
+        <!-- Capa 2.5: ANIMACIONES VIVAS POR ZONA -->
         <div class="fx-layer">
           <!-- FX 1: Agua corriendo en el Arroyo -->
           <div class="fx-zone" id="fx-zone-1">
@@ -518,21 +486,21 @@
           </div>
         </div>
 
-        <!-- Capa 3: Comparador Antes / Después -->
+        <!-- Capa 3: Comparador Antes / Después (desliza mapa.jpg sobre mapa_antes.jpg) -->
         <img src="mapa.jpg" alt="" class="layer-img layer-compare" id="layer-compare" />
         <div class="compare-line" id="compare-line"><div class="compare-handle">⇆</div></div>
-        <input type="range" min="0" max="100" value="50" class="compare-range" id="compare-range" aria-label="Comparar boceto y realista" />
+        <input type="range" min="0" max="100" value="50" class="compare-range" id="compare-range" aria-label="Comparar antes y después" />
 
         <!-- Controles superiores -->
         <div class="map-badge">Render 3D · Mirador del Sur (ZMG)</div>
         <div class="map-controls">
           <button class="btn-toggle" id="btn-compare" type="button">⇆ Antes / Después</button>
-          <button class="btn-toggle" id="btn-toggle-view" type="button">Ver Todo Realista</button>
+          <button class="btn-toggle" id="btn-toggle-view" type="button">Ver Todo Arreglado</button>
         </div>
 
-        <!-- 4 Pines principales con ! y tooltip -->
+        <!-- 4 Pines principales -->
         <button class="hotspot active" id="pin-1" data-zone="1" type="button">
-          <span class="hotspot-tooltip"><strong>Zona del Arroyo</strong>Riesgo de desbordamiento y azolve. Al colorearse, ¡el agua vuelve a correr!</span>
+          <span class="hotspot-tooltip"><strong>Zona del Arroyo</strong>Riesgo de desbordamiento y azolve. Al transformarla, ¡el agua vuelve a correr limpia!</span>
           <span class="alert-pin" id="alert-1">!</span>
           <span class="hotspot-label"><span class="status-icon" id="icon-1"></span>1 • Zona del Arroyo</span>
         </button>
@@ -572,7 +540,7 @@
 
     <div class="status-bar">
       <div id="status-text">
-        Haz clic en el pin pulsante <strong>!</strong> de la <strong>Zona del Arroyo</strong> para iniciar el Semestre 1 y ver cómo el río cobra vida.
+        Haz clic en el pin pulsante <strong>!</strong> de la <strong>Zona del Arroyo</strong> para transformar el mapa descuidado en la versión arreglada.
       </div>
       <button class="btn-secondary" id="btn-reset" type="button">↺ Reiniciar partida</button>
     </div>
@@ -684,7 +652,7 @@
       isComparing = false;
       document.getElementById("map-stage").classList.remove("comparing");
       document.getElementById("btn-compare").classList.remove("active");
-      document.getElementById("btn-toggle-view").textContent = "Ver Todo Realista";
+      document.getElementById("btn-toggle-view").textContent = "Ver Todo Arreglado";
       document.getElementById("btn-toggle-view").classList.remove("active");
       document.getElementById("poi-card").classList.remove("open");
       updateUI();
@@ -731,7 +699,6 @@
         const isCurrent = state.semester === z.id && state.completed.length < 4;
 
         layer.classList.toggle("revealed", isDone);
-        // Las animaciones ambientales corren cuando la zona está coloreada o en Ver Todo Realista
         fx.classList.toggle("active", isDone || forceFullRealistic);
         pin.classList.toggle("done", isDone);
         pin.classList.toggle("active", isCurrent);
@@ -743,9 +710,9 @@
       const statusEl = document.getElementById("status-text");
       if (state.completed.length < 4) {
         const z = ZONES[state.semester - 1];
-        statusEl.innerHTML = `Haz clic en el pin pulsante <strong>!</strong> de <strong>${z.name}</strong> para el Semestre ${state.semester}. ¡Al colorear cada zona cobrará vida con animaciones!`;
+        statusEl.innerHTML = `Haz clic en el pin pulsante <strong>!</strong> de <strong>${z.name}</strong> para transformar el mapa descuidado en la versión arreglada.`;
       } else {
-        statusEl.innerHTML = `¡Completaste los <strong>4 semestres</strong>! Todo Mirador del Sur está vivo. Bienestar Global final: <strong>${global}</strong>.`;
+        statusEl.innerHTML = `¡Completaste los <strong>4 semestres</strong>! Todo Mirador del Sur está transformado. Bienestar Global final: <strong>${global}</strong>.`;
       }
     }
 
@@ -916,7 +883,7 @@
     document.getElementById("btn-toggle-view").addEventListener("click", () => {
       forceFullRealistic = !forceFullRealistic;
       const btn = document.getElementById("btn-toggle-view");
-      btn.textContent = forceFullRealistic ? "Vista Progresiva" : "Ver Todo Realista";
+      btn.textContent = forceFullRealistic ? "Vista Progresiva" : "Ver Todo Arreglado";
       btn.classList.toggle("active", forceFullRealistic);
       updateUI();
     });
