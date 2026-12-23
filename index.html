@@ -1458,4 +1458,58 @@
         card.classList.add("open");
       });
     });
-    document.getElementById("poi
+    document.getElementById("poi-close").addEventListener("click", () => {
+      document.getElementById("poi-card").classList.remove("open");
+    });
+
+    const compareRange = document.getElementById("compare-range");
+    compareRange.addEventListener("input", () => {
+      const val = compareRange.value;
+      document.getElementById("layer-compare").style.clipPath = `inset(0 ${100 - val}% 0 0)`;
+      document.getElementById("compare-line").style.left = `${val}%`;
+    });
+
+    document.getElementById("btn-compare").addEventListener("click", () => {
+      SFX.click();
+      isComparing = !isComparing;
+      document.getElementById("map-stage").classList.toggle("comparing", isComparing);
+      document.getElementById("btn-compare").classList.toggle("active", isComparing);
+    });
+
+    document.getElementById("btn-toggle-view").addEventListener("click", () => {
+      SFX.click();
+      forceFullRealistic = !forceFullRealistic;
+      const btn = document.getElementById("btn-toggle-view");
+      btn.textContent = forceFullRealistic ? "Vista Progresiva" : "Ver Todo Arreglado";
+      btn.classList.toggle("active", forceFullRealistic);
+      updateUI();
+    });
+
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      SFX.click();
+      initGame();
+    });
+    document.getElementById("modal-close").addEventListener("click", () => {
+      if (modalMode !== "event" && modalMode !== "gameover") closeModal();
+    });
+    document.getElementById("modal-back").addEventListener("click", closeModal);
+    document.getElementById("credit-alert-ok").onclick = closeCreditAlert;
+    document.getElementById("credit-alert-backdrop").addEventListener("click", e => {
+      if (e.target.id === "credit-alert-backdrop" && modalMode !== "gameover") closeCreditAlert();
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        if (document.getElementById("credit-alert-backdrop").classList.contains("open")) {
+          if (modalMode !== "gameover") closeCreditAlert();
+          return;
+        }
+        document.getElementById("poi-card").classList.remove("open");
+        if (modalMode && modalMode !== "event" && modalMode !== "gameover") closeModal();
+      }
+    });
+
+    initGame();
+  </script>
+</body>
+</html>
