@@ -79,7 +79,7 @@
     .seg.on.low { background: var(--rose); }
 
     .sub-metrics {
-      max-width: 1280px; margin: 8px auto 0; display: flex; flex-wrap: wrap; gap: 10px;
+      max-width: 1280px; margin: 8px auto 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
       padding-top: 8px; border-top: 1px dashed rgba(0, 32, 91, 0.1);
     }
     .metric-chip {
@@ -90,6 +90,17 @@
     .metric-chip .val { font-weight: 900; color: var(--iteso-navy); margin-left: auto; }
     .mini-bar { width: 48px; height: 6px; border-radius: 99px; background: rgba(0, 32, 91, 0.1); overflow: hidden; }
     .mini-fill { height: 100%; border-radius: 99px; transition: width 0.4s ease; }
+
+    /* Chip de Misión Especial en el HUD */
+    .mission-chip {
+      margin-left: auto;
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      border: 1.5px solid rgba(245, 158, 11, 0.45);
+      border-radius: 10px; padding: 5px 12px;
+      font-size: 0.78rem; color: #92400e; font-weight: 700;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .mission-chip strong { color: #78350f; }
 
     /* Workspace */
     .workspace {
@@ -110,10 +121,7 @@
       position: absolute; inset: 0; width: 100%; height: 100%;
       object-fit: cover; object-position: center; pointer-events: none;
     }
-    /* Capa base: imagen real descuidada (mapa_antes.jpg) sin filtro */
     .layer-antes { z-index: 1; filter: none; transition: opacity 0.6s ease; }
-
-    /* Capa superior: imagen arreglada (mapa.jpg) revelada por cuadrantes */
     .layer-real-wrap { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
     .layer-real-zone {
       position: absolute; inset: 0; width: 100%; height: 100%;
@@ -127,14 +135,11 @@
     #real-zone-4 { clip-path: polygon(56% 36%, 100% 36%, 100% 100%, 56% 100%); }
     #real-zone-full { clip-path: none; z-index: 3; }
 
-    /* =========================================
-       CAPA DE ANIMACIONES AMBIENTALES (VIVA)
-       ========================================= */
+    /* CAPA DE ANIMACIONES AMBIENTALES */
     .fx-layer { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
     .fx-zone { position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease; }
     .fx-zone.active { opacity: 1; }
 
-    /* 1. Agua corriendo en el arroyo */
     .river-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
     .water-flow {
       fill: none; stroke: rgba(224, 247, 255, 0.82); stroke-width: 3.5;
@@ -153,7 +158,6 @@
       50% { opacity: 0.95; transform: scale(1.25); }
     }
 
-    /* 2. Pétalos de jacaranda en la Plaza Central */
     .petal {
       position: absolute; width: 9px; height: 6px;
       border-radius: 60% 0 60% 0;
@@ -168,7 +172,6 @@
       100% { transform: translate(42px, 110px) rotate(320deg); opacity: 0; }
     }
 
-    /* 3. Destellos solares en Escuela */
     .solar-pulse {
       position: absolute; width: 14px; height: 14px; border-radius: 50%;
       background: radial-gradient(circle, #fef08a 0%, rgba(250, 204, 21, 0.6) 45%, transparent 75%);
@@ -179,7 +182,6 @@
       50% { transform: scale(1.9); opacity: 1; }
     }
 
-    /* 4. Luces de movilidad en Calle Principal */
     .traffic-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
     .traffic-dot {
       fill: none; stroke: rgba(254, 240, 138, 0.92); stroke-width: 4;
@@ -366,13 +368,23 @@
     .delta { font-size: 0.73rem; font-weight: 800; padding: 2px 8px; border-radius: 6px; background: #e2e8f0; color: var(--ink); }
     .delta.pos { background: #dcfce7; color: #166534; }
     .delta.neg { background: #fee2e2; color: #991b1b; }
+    .delta.maint-ok { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .delta.maint-mid { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .delta.maint-bad { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
     .modal-footer { margin-top: 18px; display: flex; justify-content: flex-end; gap: 10px; }
     .btn-primary {
       background: linear-gradient(135deg, var(--iteso-navy), var(--iteso-blue));
       color: #fff; border: none; border-radius: 10px; padding: 10px 18px; font-size: 0.88rem; font-weight: 800; cursor: pointer;
     }
 
-    /* Tarjeta Final Vistosa (Resultado / Certificado) */
+    /* Tarjeta de aviso de mantenimiento */
+    .maint-banner {
+      margin-bottom: 12px; padding: 9px 12px; border-radius: 10px;
+      background: #fef2f2; border: 1px solid #fecaca; color: #991b1b;
+      font-size: 0.82rem; font-weight: 700; display: flex; align-items: center; gap: 8px;
+    }
+
+    /* Tarjeta Final Vistosa */
     .result-hero {
       border-radius: 16px; padding: 20px 18px; text-align: center; color: #fff;
       margin-bottom: 16px; position: relative; overflow: hidden;
@@ -393,7 +405,7 @@
     .result-score-big { font-size: 2.6rem; font-weight: 900; line-height: 1; margin: 6px 0 4px; letter-spacing: -0.02em; }
     .result-sub { font-size: 0.86rem; opacity: 0.92; max-width: 480px; margin: 0 auto; line-height: 1.45; }
 
-    .result-metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+    .result-metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
     .res-metric {
       background: #f8fafc; border: 1px solid var(--border);
       border-radius: 12px; padding: 10px 8px; text-align: center;
@@ -406,6 +418,14 @@
     }
     .rm-tag.ok { background: #dcfce7; color: #166534; }
     .rm-tag.warn { background: #fee2e2; color: #991b1b; }
+
+    .mission-result-box {
+      border-radius: 12px; padding: 11px 14px; margin-bottom: 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 0.84rem; font-weight: 700;
+    }
+    .mission-result-box.done { background: #ecfdf5; border: 1.5px solid #6ee7b7; color: #065f46; }
+    .mission-result-box.fail { background: #fffbeb; border: 1.5px solid #fcd34d; color: #92400e; }
 
     .result-summary-list {
       background: #f8fafc; border: 1px solid var(--border);
@@ -420,6 +440,7 @@
 
     @media (max-width: 768px) {
       .hud { padding: 10px 12px; }
+      .mission-chip { margin-left: 0; width: 100%; }
       .workspace { padding: 0 10px; }
       .hotspot-label { font-size: 0.68rem; padding: 3px 8px; }
       .alert-pin { width: 34px; height: 34px; font-size: 1.2rem; }
@@ -471,6 +492,11 @@
         <div class="mini-bar"><div class="mini-fill" id="bar-viab" style="width:50%; background:#f59e0b;"></div></div>
         <span class="val" id="val-viab">50</span>
       </div>
+
+      <!-- Condición Especial / Carta de Misión -->
+      <div class="mission-chip" id="hud-mission">
+        🎯 <strong id="mission-title">Misión:</strong> <span id="mission-desc">Cargando...</span>
+      </div>
     </div>
   </header>
 
@@ -478,10 +504,8 @@
   <main class="workspace">
     <section class="map-frame">
       <div class="map-stage" id="map-stage">
-        <!-- Capa 1: Base real descuidada (mapa_antes.jpg) -->
         <img src="mapa_antes.jpg" alt="Mirador del Sur - Antes (zona descuidada)" class="layer-img layer-antes" />
 
-        <!-- Capa 2: Cuadrantes arreglados (mapa.jpg) revelados progresivamente -->
         <div class="layer-real-wrap">
           <img src="mapa.jpg" alt="" class="layer-real-zone" id="real-zone-1" />
           <img src="mapa.jpg" alt="" class="layer-real-zone" id="real-zone-2" />
@@ -490,7 +514,6 @@
           <img src="mapa.jpg" alt="" class="layer-real-zone" id="real-zone-full" />
         </div>
 
-        <!-- Capa 2.5: ANIMACIONES VIVAS POR ZONA -->
         <div class="fx-layer">
           <div class="fx-zone" id="fx-zone-1">
             <svg class="river-svg" viewBox="0 0 1000 562.5" preserveAspectRatio="none">
@@ -503,7 +526,6 @@
               <circle class="water-sparkle" cx="385" cy="476" r="2.8" style="animation-delay:0.5s;" />
             </svg>
           </div>
-
           <div class="fx-zone" id="fx-zone-2">
             <span class="petal" style="left:38%; top:42%; animation-duration:5.2s; animation-delay:0s;"></span>
             <span class="petal" style="left:43%; top:39%; animation-duration:6.1s; animation-delay:-2s;"></span>
@@ -511,13 +533,11 @@
             <span class="petal" style="left:52%; top:41%; animation-duration:5.7s; animation-delay:-3.2s;"></span>
             <span class="petal" style="left:41%; top:47%; animation-duration:6.4s; animation-delay:-4s;"></span>
           </div>
-
           <div class="fx-zone" id="fx-zone-3">
             <span class="solar-pulse" style="left:58%; top:24%; animation-delay:0s;"></span>
             <span class="solar-pulse" style="left:65%; top:22%; animation-delay:1.1s;"></span>
             <span class="solar-pulse" style="left:71%; top:27%; animation-delay:0.6s;"></span>
           </div>
-
           <div class="fx-zone" id="fx-zone-4">
             <svg class="traffic-svg" viewBox="0 0 1000 562.5" preserveAspectRatio="none">
               <path class="traffic-dot" d="M 605 320 L 895 450" />
@@ -526,19 +546,16 @@
           </div>
         </div>
 
-        <!-- Capa 3: Comparador Antes / Después -->
         <img src="mapa.jpg" alt="" class="layer-img layer-compare" id="layer-compare" />
         <div class="compare-line" id="compare-line"><div class="compare-handle">⇆</div></div>
         <input type="range" min="0" max="100" value="50" class="compare-range" id="compare-range" aria-label="Comparar antes y después" />
 
-        <!-- Controles superiores -->
         <div class="map-badge">Render 3D · Mirador del Sur (ZMG)</div>
         <div class="map-controls">
           <button class="btn-toggle" id="btn-compare" type="button">⇆ Antes / Después</button>
           <button class="btn-toggle" id="btn-toggle-view" type="button">Ver Todo Arreglado</button>
         </div>
 
-        <!-- 4 Pines principales -->
         <button class="hotspot active" id="pin-1" data-zone="1" type="button">
           <span class="hotspot-tooltip"><strong>Zona del Arroyo</strong>Riesgo de desbordamiento y azolve. Al transformarla, ¡el agua vuelve a correr limpia!</span>
           <span class="alert-pin" id="alert-1">!</span>
@@ -563,7 +580,6 @@
           <span class="hotspot-label"><span class="status-icon" id="icon-4">🔒 </span>4 • Calle Principal y Talleres</span>
         </button>
 
-        <!-- POIs explorables -->
         <button class="poi-dot" id="poi-1" data-poi="0" type="button" title="Explorar dato ecológico">🌿</button>
         <button class="poi-dot" id="poi-2" data-poi="1" type="button" title="Explorar dato comunitario">🏛️</button>
         <button class="poi-dot" id="poi-3" data-poi="2" type="button" title="Explorar dato energético">☀️</button>
@@ -580,15 +596,15 @@
 
     <div class="status-bar">
       <div id="status-text">
-        Haz clic en el pin pulsante <strong>!</strong> de la <strong>Zona del Arroyo</strong> para transformar el mapa descuidado en la versión arreglada.
+        Haz clic en el pin pulsante <strong>!</strong> de la <strong>Zona del Arroyo</strong>. Vigila el <strong>riesgo de mantenimiento</strong> de tus obras y cumple tu <strong>Misión Especial</strong>.
       </div>
-      <button class="btn-secondary" id="btn-reset" type="button">↺ Reiniciar partida</button>
+      <button class="btn-secondary" id="btn-reset" type="button">↺ Nueva partida (nueva misión)</button>
     </div>
   </main>
 
   <div class="suspense-toast" id="suspense-toast">
     <div class="spinner"></div>
-    <span>Evaluando impacto en la comunidad...</span>
+    <span>Evaluando impacto y mantenimiento en la comunidad...</span>
   </div>
 
   <div class="modal-backdrop" id="modal-backdrop">
@@ -601,6 +617,7 @@
         <button class="btn-close" id="modal-close" type="button" title="Cerrar (Esc)">✕</button>
       </div>
       <p class="modal-desc" id="modal-desc"></p>
+      <div id="modal-alert-slot"></div>
       <div class="options-grid" id="modal-options"></div>
       <div class="modal-footer" id="modal-footer">
         <button class="btn-secondary" id="modal-back" type="button">← Volver al mapa</button>
@@ -612,38 +629,38 @@
     const ZONES = [
       {
         id: 1, name: "Zona del Arroyo",
-        desc: "El arroyo presenta azolve, residuos sólidos y riesgo de desbordamiento en temporada de lluvias. Elige una intervención PAP:",
+        desc: "El arroyo presenta azolve, residuos sólidos y riesgo de desbordamiento. Elige una intervención PAP (fíjate en su mantenimiento):",
         options: [
-          { name: "Parque Lineal con Gaviones Verdes", cost: 25, text: "Restauración ecológica del cauce con muros de piedra filtrante, humedales y vegetación nativa.", delta: { sost: 18, soc: 10, viab: 6 } },
-          { name: "Canalización Rápida de Concreto", cost: 15, text: "Solución económica para desalojar agua rápido, aunque reduce la absorción natural.", delta: { sost: -4, soc: 4, viab: 14 } },
-          { name: "Colectivo Vecinal de Saneamiento", cost: 20, text: "Talleres ambientales, jornadas de limpieza y señalización comunitaria.", delta: { sost: 12, soc: 15, viab: 8 } }
+          { name: "Parque Lineal con Gaviones Verdes", cost: 25, maint: 2, maintLabel: "🟡 Mant. bajo (-2 Viab/sem)", text: "Restauración ecológica del cauce con muros de piedra filtrante, humedales y vegetación nativa.", delta: { sost: 18, soc: 10, viab: 6 } },
+          { name: "Canalización Rápida de Concreto", cost: 15, maint: 4, maintLabel: "🔴 Riesgo de abandono (-4 Viab/sem)", text: "Solución económica para desalojar agua rápido, aunque se agrieta y requiere desazolve constante.", delta: { sost: -4, soc: 4, viab: 14 } },
+          { name: "Colectivo Vecinal de Saneamiento", cost: 20, maint: 0, maintLabel: "🟢 Autosustentable (0 mant.)", text: "Talleres ambientales, jornadas de limpieza y señalización comunitaria sostenida por vecinos.", delta: { sost: 12, soc: 15, viab: 8 } }
         ]
       },
       {
         id: 2, name: "Plaza Central",
         desc: "El kiosco y la explanada son el corazón social de Mirador del Sur, pero necesitan sombra, accesibilidad y reactivación local.",
         options: [
-          { name: "Rehabilitación Bioclimática del Kiosco", cost: 25, text: "Jacarandas, bancas sombreadas, iluminación solar y drenaje pluvial permeable.", delta: { sost: 14, soc: 16, viab: 8 } },
-          { name: "Corredor de Tianguis Cultural", cost: 20, text: "Infraestructura ligera y modular para emprendedores y artesanos locales.", delta: { sost: 6, soc: 18, viab: 12 } },
-          { name: "Estacionamiento y Explanada Simple", cost: 15, text: "Reordenamiento vial básico con piso de concreto estampado y pocos árboles.", delta: { sost: -3, soc: 6, viab: 15 } }
+          { name: "Rehabilitación Bioclimática del Kiosco", cost: 25, maint: 2, maintLabel: "🟡 Mant. bajo (-2 Viab/sem)", text: "Jacarandas, bancas sombreadas, iluminación solar y drenaje pluvial permeable.", delta: { sost: 14, soc: 16, viab: 8 } },
+          { name: "Corredor de Tianguis Cultural", cost: 20, maint: 0, maintLabel: "🟢 Autosustentable (0 mant.)", text: "Infraestructura ligera y modular gestionada por emprendedores y artesanos locales.", delta: { sost: 6, soc: 18, viab: 12 } },
+          { name: "Estacionamiento y Explanada Simple", cost: 15, maint: 4, maintLabel: "🔴 Riesgo de abandono (-4 Viab/sem)", text: "Reordenamiento vial básico con concreto estampado que se deteriora rápido sin cuidado.", delta: { sost: -3, soc: 6, viab: 15 } }
         ]
       },
       {
         id: 3, name: "Escuela y Centro Comunitario",
         desc: "El patio cívico con techumbre puede convertirse en un refugio climático y nodo educativo abierto para la colonia.",
         options: [
-          { name: "Azotea Solar y Captación Pluvial", cost: 30, text: "Paneles solares en la techumbre, cisterna de lluvia y laboratorio escolar.", delta: { sost: 20, soc: 10, viab: 10 } },
-          { name: "Biblioteca y Aula Abierta PAP", cost: 22, text: "Espacio comunitario de lectura, asesorías escolares y cómputo juvenil.", delta: { sost: 8, soc: 20, viab: 8 } },
-          { name: "Mantenimiento Básico de Pintura", cost: 12, text: "Rehabilitación rápida de fachadas y mallas perimetrales.", delta: { sost: 2, soc: 7, viab: 12 } }
+          { name: "Azotea Solar y Captación Pluvial", cost: 30, maint: 2, maintLabel: "🟡 Mant. bajo (-2 Viab/sem)", text: "Paneles solares en la techumbre, cisterna de lluvia y laboratorio escolar.", delta: { sost: 20, soc: 10, viab: 10 } },
+          { name: "Biblioteca y Aula Abierta PAP", cost: 22, maint: 0, maintLabel: "🟢 Autosustentable (0 mant.)", text: "Espacio comunitario de lectura, asesorías escolares y cómputo juvenil.", delta: { sost: 8, soc: 20, viab: 8 } },
+          { name: "Mantenimiento Básico de Pintura", cost: 12, maint: 4, maintLabel: "🔴 Riesgo de abandono (-4 Viab/sem)", text: "Rehabilitación rápida de fachadas y mallas perimetrales con poca durabilidad.", delta: { sost: 2, soc: 7, viab: 12 } }
         ]
       },
       {
         id: 4, name: "Calle Principal y Talleres",
         desc: "Los comercios y talleres sostienen la economía barrial, pero enfrentan tráfico desordenado y banquetas inseguras.",
         options: [
-          { name: "Calle Completa y Ciclovía Local", cost: 28, text: "Banquetas amplias, cruces peatonales seguros y arbolado urbano.", delta: { sost: 15, soc: 16, viab: 10 } },
-          { name: "Red de Energía para Microtalleres", cost: 24, text: "Paneles fotovoltaicos compartidos e incentivos de economía circular.", delta: { sost: 14, soc: 10, viab: 16 } },
-          { name: "Bacheo y Balizamiento Exprés", cost: 14, text: "Reparación rápida de asfalto y pintura en pasos peatonales.", delta: { sost: 2, soc: 6, viab: 14 } }
+          { name: "Calle Completa y Ciclovía Local", cost: 28, maint: 2, maintLabel: "🟡 Mant. bajo (-2 Viab/sem)", text: "Banquetas amplias, cruces peatonales seguros y arbolado urbano.", delta: { sost: 15, soc: 16, viab: 10 } },
+          { name: "Red de Energía para Microtalleres", cost: 24, maint: 0, maintLabel: "🟢 Autosustentable (0 mant.)", text: "Paneles fotovoltaicos compartidos e incentivos de economía circular.", delta: { sost: 14, soc: 10, viab: 16 } },
+          { name: "Bacheo y Balizamiento Exprés", cost: 14, maint: 4, maintLabel: "🔴 Riesgo de abandono (-4 Viab/sem)", text: "Reparación rápida de asfalto y pintura en pasos peatonales.", delta: { sost: 2, soc: 6, viab: 14 } }
         ]
       }
     ];
@@ -675,6 +692,27 @@
       }
     ];
 
+    const MISSIONS = [
+      {
+        id: "water",
+        title: "Prioridad Hídrica",
+        desc: "Termina con Sostenibilidad ≥ 80.",
+        check: s => s.sost >= 80
+      },
+      {
+        id: "community",
+        title: "Comunidad Fuerte",
+        desc: "Termina con Social ≥ 80 y ≥ 10 cr.",
+        check: s => s.soc >= 80 && s.credits >= 10
+      },
+      {
+        id: "budget",
+        title: "Eficiencia Presupuestal",
+        desc: "Termina conservando ≥ 20 cr.",
+        check: s => s.credits >= 20
+      }
+    ];
+
     const POIS = [
       { title: "🌿 Corredor Ripario Natural", text: "El arroyo conecta aguas arriba con el bosque urbano; recuperar su vegetación reduce hasta en 3°C la temperatura local y filtra el agua de lluvia.", left: "16%", top: "44%" },
       { title: "🏛️ Kiosco Histórico", text: "Construido por los primeros vecinos, es el punto de reunión para fiestas patronales, asambleas y comercio de fin de semana.", left: "53%", top: "66%" },
@@ -687,7 +725,18 @@
     let modalMode = null;
 
     function initGame() {
-      state = { semester: 1, credits: 100, sost: 50, soc: 50, viab: 50, completed: [], choices: {} };
+      const randomMission = MISSIONS[Math.floor(Math.random() * MISSIONS.length)];
+      state = {
+        semester: 1,
+        credits: 100,
+        sost: 50,
+        soc: 50,
+        viab: 50,
+        completed: [],
+        choices: {},
+        maintPenalty: 0,
+        mission: randomMission
+      };
       forceFullRealistic = false;
       isComparing = false;
       document.getElementById("map-stage").classList.remove("comparing");
@@ -707,6 +756,9 @@
       document.getElementById("hud-semester").textContent = `Semestre ${Math.min(state.semester, 4)} / 4`;
       document.getElementById("hud-credits").textContent = `🪙 ${state.credits} cr.`;
       document.getElementById("hud-global-val").textContent = global;
+
+      document.getElementById("mission-title").textContent = `Misión: ${state.mission.title}`;
+      document.getElementById("mission-desc").textContent = `(${state.mission.desc})`;
 
       const segWrap = document.getElementById("hud-segments");
       segWrap.innerHTML = "";
@@ -750,9 +802,10 @@
       const statusEl = document.getElementById("status-text");
       if (state.completed.length < 4) {
         const z = ZONES[state.semester - 1];
-        statusEl.innerHTML = `Haz clic en el pin pulsante <strong>!</strong> de <strong>${z.name}</strong> para transformar el mapa descuidado en la versión arreglada.`;
+        const maintMsg = state.maintPenalty > 0 ? ` · Desgaste por obras previas: <strong>-${state.maintPenalty} Viab/sem</strong>.` : "";
+        statusEl.innerHTML = `Haz clic en <strong>!</strong> de <strong>${z.name}</strong> (Semestre ${state.semester})${maintMsg}`;
       } else {
-        statusEl.innerHTML = `¡Completaste los <strong>4 semestres</strong>! Todo Mirador del Sur está transformado. Bienestar Global final: <strong>${global}</strong>.`;
+        statusEl.innerHTML = `¡Completaste los <strong>4 semestres</strong>! Bienestar Global final: <strong>${global}</strong>.`;
       }
     }
 
@@ -764,12 +817,14 @@
       document.getElementById("modal-eyebrow").textContent = `Semestre ${state.semester} · Proyecto PAP`;
       document.getElementById("modal-title").textContent = `${zone.id}. ${zone.name}`;
       document.getElementById("modal-desc").textContent = zone.desc;
+      document.getElementById("modal-alert-slot").innerHTML = "";
       document.getElementById("modal-close").style.display = "block";
       document.getElementById("modal-back").style.display = "inline-block";
 
       const grid = document.getElementById("modal-options");
       grid.innerHTML = "";
       zone.options.forEach(opt => {
+        const mCls = opt.maint === 0 ? "maint-ok" : opt.maint === 2 ? "maint-mid" : "maint-bad";
         const card = document.createElement("div");
         card.className = "option-card";
         card.innerHTML = `
@@ -782,6 +837,7 @@
             <span class="delta ${opt.delta.sost >= 0 ? 'pos' : 'neg'}">Sostenibilidad ${opt.delta.sost >= 0 ? '+' : ''}${opt.delta.sost}</span>
             <span class="delta ${opt.delta.soc >= 0 ? 'pos' : 'neg'}">Social ${opt.delta.soc >= 0 ? '+' : ''}${opt.delta.soc}</span>
             <span class="delta ${opt.delta.viab >= 0 ? 'pos' : 'neg'}">Viabilidad ${opt.delta.viab >= 0 ? '+' : ''}${opt.delta.viab}</span>
+            <span class="delta ${mCls}">${opt.maintLabel}</span>
           </div>
         `;
         card.addEventListener("click", () => applyProject(zone.id, opt));
@@ -801,6 +857,9 @@
       state.viab = clamp(state.viab + opt.delta.viab);
       state.completed.push(zoneId);
       state.choices[zoneId] = opt.name;
+      // Acumula el costo de mantenimiento para los próximos semestres
+      state.maintPenalty += opt.maint;
+
       closeModal();
       updateUI();
 
@@ -816,11 +875,25 @@
     function openEventModal() {
       const ev = EVENTS[(state.semester - 1) % EVENTS.length];
       modalMode = "event";
-      document.getElementById("modal-eyebrow").textContent = "Imprevisto de Semestre";
+      document.getElementById("modal-eyebrow").textContent = "Imprevisto y Mantenimiento";
       document.getElementById("modal-title").textContent = ev.title;
       document.getElementById("modal-desc").textContent = ev.desc;
       document.getElementById("modal-close").style.display = "none";
       document.getElementById("modal-back").style.display = "none";
+
+      // Aplica el descuento de mantenimiento / abandono acumulado
+      let maintApplied = 0;
+      if (state.maintPenalty > 0) {
+        maintApplied = state.maintPenalty;
+        state.viab = clamp(state.viab - maintApplied);
+        document.getElementById("modal-alert-slot").innerHTML = `
+          <div class="maint-banner">
+            🛠️ Desgaste de obras anteriores: <strong>-${maintApplied} Viabilidad</strong> este semestre.
+          </div>
+        `;
+      } else {
+        document.getElementById("modal-alert-slot").innerHTML = "";
+      }
 
       const grid = document.getElementById("modal-options");
       grid.innerHTML = "";
@@ -856,16 +929,19 @@
     function openResultModal() {
       const global = getGlobal();
       const won = global >= 75 && state.sost >= 40 && state.soc >= 40 && state.viab >= 40;
+      const missionDone = state.mission.check(state);
+
       const tier = won
         ? { cls: "win", icon: "🏆", title: "¡Arquitecto del Futuro!", eyebrow: "Misión Cumplida · Nivel Ejemplar", msg: "Lograste transformar Mirador del Sur de una zona descuidada a una comunidad sustentable, viva y equilibrada." }
         : global >= 60
         ? { cls: "partial", icon: "✨", title: "Transformación en Marcha", eyebrow: "Evaluación Final · Nivel Intermedio", msg: "Lograste avances importantes en la colonia, aunque aún queda espacio para equilibrar los tres indicadores (meta: Global ≥ 75 y cada uno ≥ 40)." }
-        : { cls: "partial", icon: "⚠️", title: "Transformación Parcial", eyebrow: "Evaluación Final · Requiere Revisión", msg: "La colonia mejoró en algunos frentes, pero requiere una estrategia PAP más balanceada para alcanzar la meta." };
+        : { cls: "partial", icon: "⚠️", title: "Transformación Parcial", eyebrow: "Evaluación Final · Requiere Revisión", msg: "La colonia mejoró en algunos frentes, pero requiere una estrategia PAP más balanceada y con menor riesgo de abandono." };
 
       modalMode = "result";
       document.getElementById("modal-eyebrow").textContent = tier.eyebrow;
       document.getElementById("modal-title").textContent = "";
       document.getElementById("modal-desc").textContent = "";
+      document.getElementById("modal-alert-slot").innerHTML = "";
       document.getElementById("modal-close").style.display = "block";
       document.getElementById("modal-back").style.display = "none";
 
@@ -877,6 +953,11 @@
           <div style="font-size:1.35rem; font-weight:900;">${tier.title}</div>
           <div class="result-score-big">${global} / 100</div>
           <div class="result-sub">${tier.msg}</div>
+        </div>
+
+        <div class="mission-result-box ${missionDone ? 'done' : 'fail'}">
+          <span>🎯 Condición Especial: <strong>${state.mission.title}</strong> (${state.mission.desc})</span>
+          <span>${missionDone ? '✓ CUMPLIDA' : '✗ PENDIENTE'}</span>
         </div>
 
         <div class="result-metrics-grid">
