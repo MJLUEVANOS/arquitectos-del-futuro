@@ -517,7 +517,7 @@
     .game-alert-balance div strong { font-size: 1.05rem; color: var(--iteso-navy); }
     .game-alert-balance .missing strong { color: #b91c1c; }
 
-    /* Variante Game Over con el mismo diseño limpio */
+    /* Variante Game Over */
     .game-alert-card.gameover-card {
       border-color: rgba(239, 68, 68, 0.45);
     }
@@ -836,7 +836,7 @@
     ];
 
     // =========================================================
-    // MOTOR DE AUDIO ENERGÉTICO (Web Audio API)
+    // MOTOR DE AUDIO ENERGÉTICO (Web Audio API - corregido)
     // =========================================================
     let audioCtx = null;
     let audioEnabled = true;
@@ -844,15 +844,20 @@
 
     function ensureAudio() {
       if (!audioEnabled) return false;
-      if (!audioCtx) {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContext) return false;
-        audioCtx = new AudioContext();
+      try {
+        if (!audioCtx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContext) return false;
+          audioCtx = new AudioContext();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+        return true;
+      } catch (e) {
+        console.error("Error de audio:", e);
+        return false;
       }
-      if (audioCtx.state === "suspended") {
-        audioCtx.resume();
-      }
-      return true;
     }
 
     function createNoiseBuffer(seconds = 2) {
@@ -1015,17 +1020,22 @@
 
     function startBGM() {
       if (bgmInterval || !audioEnabled) return;
+      ensureAudio();
       bgmInterval = setInterval(() => {
-        if (!audioEnabled || !audioCtx || audioCtx.state !== "running") return;
+        if (!audioEnabled || !audioCtx) return;
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+          return;
+        }
 
         if (step % 2 === 0) playKick(0, 0.085);
         playHiHat(0, step % 2 === 0 ? 0.018 : 0.028);
 
         const bassNote = BGM_BASS[Math.floor(step / 2) % BGM_BASS.length];
-        playTone(bassNote, 0.19, "triangle", 0.045, 0);
+        playTone(bassNote, 0.19, "triangle", 0.05, 0);
 
         const arpNote = BGM_ARP[step % BGM_ARP.length];
-        playTone(arpNote, 0.15, "square", 0.016, 0);
+        playTone(arpNote, 0.15, "square", 0.018, 0);
 
         step++;
       }, 230);
@@ -1040,7 +1050,17 @@
 
     const btnAudio = document.getElementById("btn-audio");
     if (btnAudio) {
-      btnAudio.addEventListener("click", () => {
+      btnAudio.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (!audioCtx) {
+          audioEnabled = true;
+          btnAudio.textContent = "🔊 Audio: ON";
+          btnAudio.classList.remove("active");
+          ensureAudio();
+          startBGM();
+          SFX.click();
+          return;
+        }
         audioEnabled = !audioEnabled;
         btnAudio.textContent = audioEnabled ? "🔊 Audio: ON" : "🔇 Audio: OFF";
         btnAudio.classList.toggle("active", !audioEnabled);
@@ -1054,8 +1074,8 @@
       });
     }
 
-    document.addEventListener("pointerdown", () => {
-      if (audioEnabled && !audioCtx) {
+    document.addEventListener("click", () => {
+      if (audioEnabled && (!audioCtx || audioCtx.state !== "running")) {
         ensureAudio();
         startBGM();
       }
@@ -1167,7 +1187,6 @@
       if (zoneId !== state.semester || state.completed.includes(zoneId)) return;
       const zone = ZONES.find(z => z.id === zoneId);
 
-      // Si no hay presupuesto ni siquiera para la opción más barata, Game Over estilizado
       const minCost = Math.min(...zone.options.map(o => o.cost));
       if (state.credits < minCost) {
         openGameOverModal(zone, minCost);
