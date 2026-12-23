@@ -91,16 +91,47 @@
     .mini-bar { width: 48px; height: 6px; border-radius: 99px; background: rgba(0, 32, 91, 0.1); overflow: hidden; }
     .mini-fill { height: 100%; border-radius: 99px; transition: width 0.4s ease; }
 
-    /* Chip de Misión Especial en el HUD */
+    /* Chip de Misión Especial más visible y con estado completado */
     .mission-chip {
       margin-left: auto;
-      background: linear-gradient(135deg, #fffbeb, #fef3c7);
-      border: 1.5px solid rgba(245, 158, 11, 0.45);
-      border-radius: 10px; padding: 5px 12px;
-      font-size: 0.78rem; color: #92400e; font-weight: 700;
-      display: flex; align-items: center; gap: 6px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      border: 2px solid #b45309;
+      border-radius: 12px;
+      padding: 8px 16px;
+      font-size: 0.88rem;
+      color: #fff;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 6px 18px rgba(217, 119, 6, 0.35);
+      transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, transform 0.2s ease;
     }
-    .mission-chip strong { color: #78350f; }
+    .mission-chip:hover {
+      transform: translateY(-1px);
+    }
+    .mission-chip strong {
+      color: #fff;
+      font-weight: 900;
+      letter-spacing: 0.01em;
+    }
+    .mission-chip.completed {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-color: #047857;
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35);
+    }
+    .mission-chip .mission-icon {
+      font-size: 1.15rem;
+      display: inline-block;
+      animation: missionPulse 2s ease-in-out infinite;
+    }
+    .mission-chip.completed .mission-icon {
+      animation: none;
+    }
+    @keyframes missionPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
 
     /* Workspace */
     .workspace {
@@ -504,7 +535,7 @@
 
     @media (max-width: 768px) {
       .hud { padding: 10px 12px; }
-      .mission-chip { margin-left: 0; width: 100%; }
+      .mission-chip { margin-left: 0; width: 100%; justify-content: center; text-align: center; }
       .workspace { padding: 0 10px; }
       .hotspot-label { font-size: 0.68rem; padding: 3px 8px; }
       .alert-pin { width: 34px; height: 34px; font-size: 1.2rem; }
@@ -559,7 +590,8 @@
 
       <!-- Condición Especial / Carta de Misión -->
       <div class="mission-chip" id="hud-mission">
-        🎯 <strong id="mission-title">Misión:</strong> <span id="mission-desc">Cargando...</span>
+        <span class="mission-icon" id="mission-icon">🎯</span>
+        <span><strong id="mission-title">Misión:</strong> <span id="mission-desc">Cargando...</span></span>
       </div>
     </div>
   </header>
@@ -842,7 +874,14 @@
       document.getElementById("hud-credits").textContent = `🪙 ${state.credits} cr.`;
       document.getElementById("hud-global-val").textContent = global;
 
-      document.getElementById("mission-title").textContent = `Misión: ${state.mission.title}`;
+      const missionEl = document.getElementById("hud-mission");
+      const missionIcon = document.getElementById("mission-icon");
+      const isMissionDone = state.mission.check(state);
+      missionEl.classList.toggle("completed", isMissionDone);
+      missionIcon.textContent = isMissionDone ? "✅" : "🎯";
+      document.getElementById("mission-title").textContent = isMissionDone
+        ? `¡Misión cumplida! ${state.mission.title}`
+        : `Misión: ${state.mission.title}`;
       document.getElementById("mission-desc").textContent = `(${state.mission.desc})`;
 
       const segWrap = document.getElementById("hud-segments");
