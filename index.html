@@ -438,6 +438,54 @@
     .res-item { display: flex; justify-content: space-between; align-items: center; color: var(--ink-soft); gap: 10px; }
     .res-item strong { color: var(--iteso-navy); text-align: right; }
 
+    /* Popup integrado de Falta de Créditos */
+    .game-alert-backdrop {
+      position: fixed; inset: 0; z-index: 150;
+      background: rgba(15, 23, 42, 0.5);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+    }
+    .game-alert-backdrop.open { opacity: 1; pointer-events: auto; }
+    .game-alert-card {
+      background: #fff; border-radius: 20px; max-width: 390px; width: 100%;
+      padding: 24px 22px; text-align: center;
+      border: 2px solid rgba(245, 158, 11, 0.45);
+      box-shadow: 0 20px 50px rgba(0, 32, 91, 0.28);
+      transform: scale(0.92); transition: transform 0.22s ease;
+    }
+    .game-alert-backdrop.open .game-alert-card {
+      transform: scale(1);
+      animation: alertShake 0.35s ease;
+    }
+    @keyframes alertShake {
+      0%, 100% { transform: translateX(0) scale(1); }
+      25% { transform: translateX(-6px) scale(1); }
+      75% { transform: translateX(6px) scale(1); }
+    }
+    .game-alert-icon {
+      width: 56px; height: 56px; margin: 0 auto 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      border: 2px solid #f59e0b;
+      display: grid; place-items: center; font-size: 1.7rem;
+      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.25);
+    }
+    .game-alert-title {
+      font-size: 1.18rem; font-weight: 900; color: var(--iteso-navy); margin-bottom: 6px;
+    }
+    .game-alert-text {
+      font-size: 0.88rem; color: var(--ink-soft); line-height: 1.45; margin-bottom: 14px;
+    }
+    .game-alert-balance {
+      background: #fffbeb; border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 12px; padding: 10px 14px; margin-bottom: 16px;
+      display: flex; justify-content: space-around; font-size: 0.84rem;
+    }
+    .game-alert-balance div span { display: block; font-size: 0.7rem; color: #92400e; font-weight: 700; text-transform: uppercase; }
+    .game-alert-balance div strong { font-size: 1.05rem; color: var(--iteso-navy); }
+    .game-alert-balance .missing strong { color: #b91c1c; }
+
     @media (max-width: 768px) {
       .hud { padding: 10px 12px; }
       .mission-chip { margin-left: 0; width: 100%; }
@@ -625,6 +673,25 @@
     </div>
   </div>
 
+  <!-- Popup integrado de Falta de Créditos -->
+  <div class="game-alert-backdrop" id="credit-alert-backdrop">
+    <div class="game-alert-card" role="alertdialog" aria-modal="true" aria-labelledby="credit-alert-title">
+      <div class="game-alert-icon">🪙</div>
+      <h3 class="game-alert-title" id="credit-alert-title">Presupuesto insuficiente</h3>
+      <p class="game-alert-text" id="credit-alert-text">
+        No tienes suficientes créditos para financiar esta obra en este semestre.
+      </p>
+      <div class="game-alert-balance">
+        <div><span>Disponible</span><strong id="alert-have">0 cr.</strong></div>
+        <div><span>Costo obra</span><strong id="alert-cost">0 cr.</strong></div>
+        <div class="missing"><span>Te faltan</span><strong id="alert-miss">0 cr.</strong></div>
+      </div>
+      <button class="btn-primary" id="credit-alert-ok" type="button" style="width:100%;">
+        Elegir otra opción
+      </button>
+    </div>
+  </div>
+
   <script>
     const ZONES = [
       {
@@ -744,6 +811,7 @@
       document.getElementById("btn-toggle-view").textContent = "Ver Todo Arreglado";
       document.getElementById("btn-toggle-view").classList.remove("active");
       document.getElementById("poi-card").classList.remove("open");
+      closeCreditAlert();
       updateUI();
       closeModal();
     }
@@ -848,7 +916,7 @@
 
     function applyProject(zoneId, opt) {
       if (state.credits < opt.cost) {
-        alert("No tienes suficientes créditos para esta opción.");
+        openCreditAlert(opt.name, opt.cost);
         return;
       }
       state.credits -= opt.cost;
@@ -857,7 +925,6 @@
       state.viab = clamp(state.viab + opt.delta.viab);
       state.completed.push(zoneId);
       state.choices[zoneId] = opt.name;
-      // Acumula el costo de mantenimiento para los próximos semestres
       state.maintPenalty += opt.maint;
 
       closeModal();
@@ -872,6 +939,20 @@
       }, 1500);
     }
 
+    function openCreditAlert(projectName, cost) {
+      const missing = cost - state.credits;
+      document.getElementById("credit-alert-text").innerHTML =
+        `No cuentas con presupuesto suficiente para <strong>${projectName}</strong>. Elige una alternativa más económica.`;
+      document.getElementById("alert-have").textContent = `${state.credits} cr.`;
+      document.getElementById("alert-cost").textContent = `${cost} cr.`;
+      document.getElementById("alert-miss").textContent = `${missing} cr.`;
+      document.getElementById("credit-alert-backdrop").classList.add("open");
+    }
+
+    function closeCreditAlert() {
+      document.getElementById("credit-alert-backdrop").classList.remove("open");
+    }
+
     function openEventModal() {
       const ev = EVENTS[(state.semester - 1) % EVENTS.length];
       modalMode = "event";
@@ -881,7 +962,6 @@
       document.getElementById("modal-close").style.display = "none";
       document.getElementById("modal-back").style.display = "none";
 
-      // Aplica el descuento de mantenimiento / abandono acumulado
       let maintApplied = 0;
       if (state.maintPenalty > 0) {
         maintApplied = state.maintPenalty;
@@ -1055,8 +1135,17 @@
     document.getElementById("btn-reset").addEventListener("click", initGame);
     document.getElementById("modal-close").addEventListener("click", () => { if (modalMode !== "event") closeModal(); });
     document.getElementById("modal-back").addEventListener("click", closeModal);
+    document.getElementById("credit-alert-ok").addEventListener("click", closeCreditAlert);
+    document.getElementById("credit-alert-backdrop").addEventListener("click", e => {
+      if (e.target.id === "credit-alert-backdrop") closeCreditAlert();
+    });
+
     document.addEventListener("keydown", e => {
       if (e.key === "Escape") {
+        if (document.getElementById("credit-alert-backdrop").classList.contains("open")) {
+          closeCreditAlert();
+          return;
+        }
         document.getElementById("poi-card").classList.remove("open");
         if (modalMode && modalMode !== "event") closeModal();
       }
