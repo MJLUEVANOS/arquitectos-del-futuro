@@ -16,12 +16,11 @@
       --ink: #1e293b;
       --ink-soft: #475569;
       --bg-warm: #f6f3ec;
-      --glass: rgba(255, 255, 255, 0.82);
-      --glass-strong: rgba(255, 255, 255, 0.94);
+      --glass: rgba(255, 255, 255, 0.84);
+      --glass-strong: rgba(255, 255, 255, 0.95);
       --border: rgba(0, 32, 91, 0.12);
       --shadow-sm: 0 4px 14px rgba(0, 32, 91, 0.08);
       --shadow-lg: 0 18px 48px rgba(0, 32, 91, 0.18);
-      --radius: 16px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -61,590 +60,331 @@
       gap: 12px 20px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
+    .brand { display: flex; align-items: center; gap: 12px; }
     .brand-badge {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
+      width: 42px; height: 42px; border-radius: 12px;
       background: linear-gradient(135deg, var(--iteso-navy), var(--iteso-blue));
-      color: #fff;
-      font-weight: 900;
-      font-size: 1rem;
-      display: grid;
-      place-items: center;
-      letter-spacing: 0.5px;
+      color: #fff; font-weight: 900; font-size: 1rem;
+      display: grid; place-items: center;
       box-shadow: 0 4px 10px rgba(0, 32, 91, 0.25);
     }
+    .brand-title { font-size: 1.02rem; font-weight: 800; color: var(--iteso-navy); line-height: 1.15; }
+    .brand-sub { font-size: 0.76rem; color: var(--ink-soft); font-weight: 500; }
 
-    .brand-title {
-      font-size: 1.02rem;
-      font-weight: 800;
-      color: var(--iteso-navy);
-      line-height: 1.15;
-    }
-
-    .brand-sub {
-      font-size: 0.76rem;
-      color: var(--ink-soft);
-      font-weight: 500;
-    }
-
-    .hud-stats {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px 14px;
-    }
-
+    .hud-stats { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
     .pill {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--iteso-navy);
+      background: #fff; border: 1px solid var(--border); border-radius: 999px;
+      padding: 6px 14px; font-size: 0.84rem; font-weight: 700; color: var(--iteso-navy);
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      display: inline-flex; align-items: center; gap: 6px;
     }
-
     .pill-credits {
       background: linear-gradient(135deg, #fffbeb, #fef3c7);
-      border-color: rgba(245, 158, 11, 0.4);
-      color: #92400e;
+      border-color: rgba(245, 158, 11, 0.4); color: #92400e;
     }
 
-    .global-meter {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      min-width: 170px;
-    }
-
+    .global-meter { display: flex; flex-direction: column; gap: 4px; min-width: 170px; }
     .global-meter-top {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--iteso-navy);
+      display: flex; justify-content: space-between;
+      font-size: 0.72rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.04em; color: var(--iteso-navy);
     }
-
-    .segments {
-      display: grid;
-      grid-template-columns: repeat(10, 1fr);
-      gap: 3px;
-    }
-
-    .seg {
-      height: 8px;
-      border-radius: 3px;
-      background: rgba(0, 32, 91, 0.12);
-      transition: background 0.35s ease, transform 0.25s ease;
-    }
-
+    .segments { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; }
+    .seg { height: 8px; border-radius: 3px; background: rgba(0, 32, 91, 0.12); transition: background 0.35s ease; }
     .seg.on { background: var(--amber); }
     .seg.on.good { background: var(--emerald); }
     .seg.on.low { background: var(--rose); }
 
     .sub-metrics {
-      max-width: 1280px;
-      margin: 8px auto 0;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding-top: 8px;
-      border-top: 1px dashed rgba(0, 32, 91, 0.1);
+      max-width: 1280px; margin: 8px auto 0;
+      display: flex; flex-wrap: wrap; gap: 10px;
+      padding-top: 8px; border-top: 1px dashed rgba(0, 32, 91, 0.1);
     }
-
     .metric-chip {
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 5px 10px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.78rem;
-      min-width: 150px;
+      background: rgba(255, 255, 255, 0.9); border: 1px solid var(--border);
+      border-radius: 10px; padding: 5px 10px;
+      display: flex; align-items: center; gap: 8px; font-size: 0.78rem; min-width: 150px;
     }
-
     .metric-chip .lbl { font-weight: 700; color: var(--ink-soft); }
     .metric-chip .val { font-weight: 900; color: var(--iteso-navy); margin-left: auto; }
+    .mini-bar { width: 48px; height: 6px; border-radius: 99px; background: rgba(0, 32, 91, 0.1); overflow: hidden; }
+    .mini-fill { height: 100%; border-radius: 99px; transition: width 0.4s ease; }
 
-    .mini-bar {
-      width: 48px;
-      height: 6px;
-      border-radius: 99px;
-      background: rgba(0, 32, 91, 0.1);
-      overflow: hidden;
-    }
-
-    .mini-fill {
-      height: 100%;
-      border-radius: 99px;
-      transition: width 0.4s ease;
-    }
-
-    /* Main Workspace */
+    /* Workspace */
     .workspace {
-      flex: 1;
-      max-width: 1280px;
-      width: 100%;
-      margin: 18px auto 28px;
-      padding: 0 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+      flex: 1; max-width: 1280px; width: 100%;
+      margin: 18px auto 28px; padding: 0 20px;
+      display: flex; flex-direction: column; gap: 16px;
     }
 
-    /* Map Stage (Dual Layer: Sketch -> Realistic) */
     .map-frame {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 12px;
-      box-shadow: var(--shadow-lg);
+      background: #fff; border: 1px solid var(--border);
+      border-radius: 22px; padding: 12px; box-shadow: var(--shadow-lg);
     }
 
     .map-stage {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border-radius: 14px;
-      overflow: hidden;
-      background: #eae6dc;
-      user-select: none;
+      position: relative; width: 100%; aspect-ratio: 16 / 9;
+      border-radius: 14px; overflow: hidden;
+      background: #eae6dc; user-select: none;
     }
 
     .layer-img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      pointer-events: none;
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center; pointer-events: none;
     }
 
-    /* Capa base en boceto / blanco y negro */
     .layer-sketch {
       z-index: 1;
       filter: grayscale(100%) contrast(1.18) brightness(1.06) sepia(10%);
       transition: opacity 0.6s ease;
     }
 
-    /* Capas realistas por cuadrante */
-    .layer-real-wrap {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      pointer-events: none;
-    }
-
+    .layer-real-wrap { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
     .layer-real-zone {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      opacity: 0;
-      transition: opacity 0.85s ease;
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      opacity: 0; transition: opacity 0.85s ease;
     }
-
     .layer-real-zone.revealed { opacity: 1; }
 
-    /* Máscaras clip-path para los 4 cuadrantes */
     #real-zone-1 { clip-path: polygon(0% 0%, 44% 0%, 44% 100%, 0% 100%); }
     #real-zone-2 { clip-path: polygon(30% 26%, 62% 26%, 62% 82%, 30% 82%); }
     #real-zone-3 { clip-path: polygon(44% 0%, 100% 0%, 100% 50%, 44% 50%); }
     #real-zone-4 { clip-path: polygon(56% 36%, 100% 36%, 100% 100%, 56% 100%); }
     #real-zone-full { clip-path: none; z-index: 3; }
 
-    /* Controles superiores sobre el mapa */
+    /* Comparador Antes / Después */
+    .layer-compare {
+      z-index: 4;
+      clip-path: inset(0 50% 0 0);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .map-stage.comparing .layer-compare { opacity: 1; }
+    .compare-line {
+      position: absolute; top: 0; bottom: 0; left: 50%;
+      width: 3px; background: #fff; z-index: 12;
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.45);
+      display: none; pointer-events: none;
+    }
+    .compare-handle {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 38px; height: 38px; border-radius: 50%;
+      background: var(--iteso-navy); color: #fff;
+      border: 3px solid #fff; font-weight: 900; font-size: 0.9rem;
+      display: grid; place-items: center;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+    .map-stage.comparing .compare-line { display: block; }
+    .compare-range {
+      position: absolute; inset: 0; z-index: 13;
+      width: 100%; height: 100%; opacity: 0;
+      cursor: ew-resize; display: none;
+    }
+    .map-stage.comparing .compare-range { display: block; }
+
+    /* Controles superiores */
     .map-badge {
-      position: absolute;
-      top: 14px;
-      left: 14px;
-      z-index: 20;
-      background: var(--glass-strong);
-      backdrop-filter: blur(10px);
+      position: absolute; top: 14px; left: 14px; z-index: 20;
+      background: var(--glass-strong); backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: var(--iteso-navy);
-      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 7px 14px; font-size: 0.82rem; font-weight: 800;
+      color: var(--iteso-navy); box-shadow: var(--shadow-sm);
     }
 
     .map-controls {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      z-index: 20;
-      display: flex;
-      gap: 8px;
+      position: absolute; top: 14px; right: 14px; z-index: 20;
+      display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end;
     }
 
     .btn-toggle {
-      background: var(--glass-strong);
-      backdrop-filter: blur(10px);
+      background: var(--glass-strong); backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: var(--iteso-navy);
-      cursor: pointer;
-      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 7px 14px; font-size: 0.8rem; font-weight: 800;
+      color: var(--iteso-navy); cursor: pointer; box-shadow: var(--shadow-sm);
       transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
     }
-
     .btn-toggle:hover { transform: translateY(-1px); }
-    .btn-toggle.active {
-      background: var(--iteso-navy);
-      color: #fff;
-      border-color: var(--iteso-navy);
-    }
+    .btn-toggle.active { background: var(--iteso-navy); color: #fff; border-color: var(--iteso-navy); }
 
-    /* Hotspots / Pines interactivos */
+    /* Hotspots principales con Tooltip */
     .hotspot {
-      position: absolute;
-      z-index: 15;
+      position: absolute; z-index: 16;
       transform: translate(-50%, -50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      background: transparent;
-      border: none;
-      padding: 0;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      cursor: pointer; background: transparent; border: none; padding: 0;
       transition: transform 0.2s ease;
     }
-
-    .hotspot:hover { transform: translate(-50%, -50%) scale(1.06); }
+    .hotspot:hover { transform: translate(-50%, -50%) scale(1.07); z-index: 25; }
 
     .hotspot-label {
-      background: var(--glass-strong);
-      backdrop-filter: blur(8px);
+      background: var(--glass-strong); backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      border: 1.5px solid rgba(0, 32, 91, 0.16);
-      color: var(--iteso-navy);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      white-space: nowrap;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+      border: 1.5px solid rgba(0, 32, 91, 0.18); color: var(--iteso-navy);
+      padding: 5px 12px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 800; white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+      display: inline-flex; align-items: center; gap: 5px;
     }
-
-    .hotspot.active .hotspot-label {
-      border-color: var(--amber);
-      background: #fffbeb;
-      color: #92400e;
-    }
-
-    .hotspot.done .hotspot-label {
-      border-color: var(--emerald);
-      background: #ecfdf5;
-      color: #065f46;
-    }
-
-    .hotspot.locked {
-      cursor: default;
-      opacity: 0.85;
-    }
+    .hotspot.active .hotspot-label { border-color: var(--amber); background: #fffbeb; color: #92400e; }
+    .hotspot.done .hotspot-label { border-color: var(--emerald); background: #ecfdf5; color: #065f46; }
+    .hotspot.locked { cursor: help; }
 
     .alert-pin {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
+      width: 46px; height: 46px; border-radius: 50%;
       background: linear-gradient(135deg, #fbbf24, var(--amber-dark));
-      color: #fff;
-      font-size: 1.55rem;
-      font-weight: 900;
-      display: grid;
-      place-items: center;
-      border: 3px solid #fff;
-      box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.65), 0 8px 20px rgba(0, 0, 0, 0.25);
+      color: #fff; font-size: 1.6rem; font-weight: 900;
+      display: grid; place-items: center; border: 3px solid #fff;
+      box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.65), 0 8px 20px rgba(0, 0, 0, 0.28);
       animation: pulsePin 1.7s infinite;
     }
-
     @keyframes pulsePin {
-      0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7), 0 8px 20px rgba(0, 0, 0, 0.25); }
-      70% { box-shadow: 0 0 0 18px rgba(245, 158, 11, 0), 0 8px 20px rgba(0, 0, 0, 0.25); }
-      100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0), 0 8px 20px rgba(0, 0, 0, 0.25); }
+      0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.75), 0 8px 20px rgba(0, 0, 0, 0.28); }
+      70% { box-shadow: 0 0 0 18px rgba(245, 158, 11, 0), 0 8px 20px rgba(0, 0, 0, 0.28); }
+      100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0), 0 8px 20px rgba(0, 0, 0, 0.28); }
     }
 
-    /* Coordenadas de las 4 zonas */
+    /* Tooltip flotante al hacer hover */
+    .hotspot-tooltip {
+      position: absolute; bottom: calc(100% + 10px); left: 50%;
+      transform: translateX(-50%) translateY(6px);
+      width: 210px; padding: 8px 11px; border-radius: 10px;
+      background: rgba(15, 23, 42, 0.92); color: #fff;
+      font-size: 0.74rem; line-height: 1.35; text-align: left;
+      pointer-events: none; opacity: 0;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+    }
+    .hotspot-tooltip strong { display: block; color: #fbbf24; margin-bottom: 2px; font-size: 0.75rem; }
+    .hotspot:hover .hotspot-tooltip { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Coordenadas de los 4 pines principales */
     #pin-1 { left: 24%; top: 62%; }
     #pin-2 { left: 46%; top: 52%; }
     #pin-3 { left: 64%; top: 28%; }
     #pin-4 { left: 78%; top: 58%; }
 
-    /* Banner inferior de estado */
+    /* Puntos de Interés (POI) explorables */
+    .poi-dot {
+      position: absolute; z-index: 15;
+      transform: translate(-50%, -50%);
+      width: 30px; height: 30px; border-radius: 50%;
+      background: rgba(0, 169, 224, 0.92);
+      border: 2.5px solid #fff; color: #fff;
+      font-size: 0.85rem; display: grid; place-items: center;
+      cursor: pointer; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .poi-dot:hover { transform: translate(-50%, -50%) scale(1.18); background: var(--iteso-navy); }
+    #poi-1 { left: 16%; top: 44%; }
+    #poi-2 { left: 53%; top: 66%; }
+    #poi-3 { left: 86%; top: 42%; }
+
+    /* Popover pequeño de POI */
+    .poi-card {
+      position: absolute; z-index: 30;
+      width: 240px; background: var(--glass-strong);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px 14px; box-shadow: var(--shadow-lg);
+      display: none;
+    }
+    .poi-card.open { display: block; }
+    .poi-card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+    .poi-card-title { font-size: 0.84rem; font-weight: 900; color: var(--iteso-navy); }
+    .poi-card-close { background: none; border: none; font-size: 0.9rem; cursor: pointer; color: var(--ink-soft); font-weight: 800; }
+    .poi-card-text { font-size: 0.78rem; color: var(--ink-soft); line-height: 1.4; }
+
+    /* Status bar */
     .status-bar {
-      background: var(--glass-strong);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 18px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 0.88rem;
-      color: var(--ink-soft);
-      box-shadow: var(--shadow-sm);
+      background: var(--glass-strong); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; font-size: 0.88rem; color: var(--ink-soft); box-shadow: var(--shadow-sm);
     }
-
     .status-bar strong { color: var(--iteso-navy); }
-
     .btn-secondary {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 7px 14px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--iteso-navy);
-      cursor: pointer;
+      background: #fff; border: 1px solid var(--border); border-radius: 10px;
+      padding: 7px 14px; font-size: 0.82rem; font-weight: 700;
+      color: var(--iteso-navy); cursor: pointer;
     }
-
     .btn-secondary:hover { background: #f1f5f9; }
 
-    /* Banner de suspenso */
+    /* Suspense toast */
     .suspense-toast {
-      position: fixed;
-      bottom: 28px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      z-index: 80;
-      background: var(--iteso-navy);
-      color: #fff;
-      padding: 12px 22px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      box-shadow: var(--shadow-lg);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.25s ease;
+      position: fixed; bottom: 28px; left: 50%;
+      transform: translateX(-50%) translateY(20px); z-index: 80;
+      background: var(--iteso-navy); color: #fff;
+      padding: 12px 22px; border-radius: 999px;
+      font-size: 0.9rem; font-weight: 700; box-shadow: var(--shadow-lg);
+      display: flex; align-items: center; gap: 10px;
+      opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease;
     }
-
-    .suspense-toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
+    .suspense-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     .spinner {
-      width: 16px;
-      height: 16px;
-      border: 2.5px solid rgba(255, 255, 255, 0.3);
-      border-top-color: var(--amber);
-      border-radius: 50%;
-      animation: spin 0.75s linear infinite;
+      width: 16px; height: 16px;
+      border: 2.5px solid rgba(255, 255, 255, 0.3); border-top-color: var(--amber);
+      border-radius: 50%; animation: spin 0.75s linear infinite;
     }
-
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* Modales con Zoom + Blur */
+    /* Modales */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
+      position: fixed; inset: 0; z-index: 100;
       background: rgba(15, 23, 42, 0.45);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px; opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
     }
-
-    .modal-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
     .modal-card {
-      background: #fff;
-      border-radius: 22px;
-      max-width: 720px;
-      width: 100%;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 24px 26px;
-      box-shadow: var(--shadow-lg);
-      border: 1px solid var(--border);
-      transform: scale(0.94);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-      position: relative;
+      background: #fff; border-radius: 22px; max-width: 720px; width: 100%;
+      max-height: 90vh; overflow-y: auto; padding: 24px 26px;
+      box-shadow: var(--shadow-lg); border: 1px solid var(--border);
+      transform: scale(0.94); transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
-
     .modal-backdrop.open .modal-card { transform: scale(1); }
-
-    .modal-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .modal-eyebrow {
-      font-size: 0.74rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--amber-dark);
-      margin-bottom: 4px;
-    }
-
-    .modal-title {
-      font-size: 1.32rem;
-      font-weight: 900;
-      color: var(--iteso-navy);
-      line-height: 1.2;
-    }
-
-    .modal-desc {
-      font-size: 0.92rem;
-      color: var(--ink-soft);
-      line-height: 1.5;
-      margin-bottom: 18px;
-    }
-
+    .modal-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .modal-eyebrow { font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--amber-dark); margin-bottom: 4px; }
+    .modal-title { font-size: 1.32rem; font-weight: 900; color: var(--iteso-navy); line-height: 1.2; }
+    .modal-desc { font-size: 0.92rem; color: var(--ink-soft); line-height: 1.5; margin-bottom: 18px; }
     .btn-close {
-      background: #f1f5f9;
-      border: none;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--ink-soft);
-      cursor: pointer;
-      flex-shrink: 0;
+      background: #f1f5f9; border: none; width: 34px; height: 34px; border-radius: 50%;
+      font-size: 1rem; font-weight: 800; color: var(--ink-soft); cursor: pointer; flex-shrink: 0;
     }
-
     .btn-close:hover { background: #e2e8f0; color: var(--iteso-navy); }
-
-    .options-grid {
-      display: grid;
-      gap: 12px;
-    }
-
+    .options-grid { display: grid; gap: 12px; }
     .option-card {
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-      cursor: pointer;
-      background: #fafafa;
-      transition: border-color 0.2s ease, transform 0.15s ease, background 0.2s ease;
+      border: 1.5px solid var(--border); border-radius: 14px; padding: 14px 16px;
+      cursor: pointer; background: #fafafa; transition: border-color 0.2s ease, transform 0.15s ease, background 0.2s ease;
     }
-
-    .option-card:hover {
-      border-color: var(--iteso-blue);
-      background: #f0f7ff;
-      transform: translateY(-1px);
-    }
-
-    .option-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 6px;
-    }
-
-    .option-name {
-      font-size: 0.98rem;
-      font-weight: 800;
-      color: var(--iteso-navy);
-    }
-
-    .option-cost {
-      background: #fef3c7;
-      color: #92400e;
-      font-size: 0.78rem;
-      font-weight: 800;
-      padding: 3px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .option-text {
-      font-size: 0.85rem;
-      color: var(--ink-soft);
-      line-height: 1.45;
-      margin-bottom: 8px;
-    }
-
-    .deltas {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .delta {
-      font-size: 0.73rem;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: #e2e8f0;
-      color: var(--ink);
-    }
-
+    .option-card:hover { border-color: var(--iteso-blue); background: #f0f7ff; transform: translateY(-1px); }
+    .option-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; }
+    .option-name { font-size: 0.98rem; font-weight: 800; color: var(--iteso-navy); }
+    .option-cost { background: #fef3c7; color: #92400e; font-size: 0.78rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+    .option-text { font-size: 0.85rem; color: var(--ink-soft); line-height: 1.45; margin-bottom: 8px; }
+    .deltas { display: flex; flex-wrap: wrap; gap: 6px; }
+    .delta { font-size: 0.73rem; font-weight: 800; padding: 2px 8px; border-radius: 6px; background: #e2e8f0; color: var(--ink); }
     .delta.pos { background: #dcfce7; color: #166534; }
     .delta.neg { background: #fee2e2; color: #991b1b; }
-
-    .modal-footer {
-      margin-top: 18px;
-      display: flex;
-      justify-content: flex-end;
-      gap: 10px;
-    }
-
+    .modal-footer { margin-top: 18px; display: flex; justify-content: flex-end; gap: 10px; }
     .btn-primary {
       background: linear-gradient(135deg, var(--iteso-navy), var(--iteso-blue));
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 10px 18px;
-      font-size: 0.88rem;
-      font-weight: 800;
-      cursor: pointer;
+      color: #fff; border: none; border-radius: 10px; padding: 10px 18px;
+      font-size: 0.88rem; font-weight: 800; cursor: pointer;
     }
 
-    .btn-primary:hover { opacity: 0.94; }
-
-    /* Responsive */
     @media (max-width: 768px) {
       .hud { padding: 10px 12px; }
       .workspace { padding: 0 10px; }
       .hotspot-label { font-size: 0.68rem; padding: 3px 8px; }
       .alert-pin { width: 34px; height: 34px; font-size: 1.2rem; }
-      .map-badge, .btn-toggle { font-size: 0.72rem; padding: 5px 10px; }
+      .poi-dot { width: 24px; height: 24px; font-size: 0.72rem; }
+      .map-badge, .btn-toggle { font-size: 0.7rem; padding: 5px 10px; }
     }
   </style>
 </head>
@@ -663,7 +403,6 @@
 
       <div class="hud-stats">
         <span class="pill" id="hud-semester">Semestre 1 / 4</span>
-
         <div class="global-meter">
           <div class="global-meter-top">
             <span>Bienestar Global</span>
@@ -671,7 +410,6 @@
           </div>
           <div class="segments" id="hud-segments"></div>
         </div>
-
         <span class="pill pill-credits" id="hud-credits">🪙 100 cr.</span>
       </div>
     </div>
@@ -699,10 +437,10 @@
   <main class="workspace">
     <section class="map-frame">
       <div class="map-stage" id="map-stage">
-        <!-- Capa 1: Base en boceto / blanco y negro -->
+        <!-- Capa 1: Base boceto -->
         <img src="mapa.jpg" alt="Mirador del Sur - Boceto" class="layer-img layer-sketch" />
 
-        <!-- Capa 2: Cuadrantes realistas a color -->
+        <!-- Capa 2: Cuadrantes realistas progresivos -->
         <div class="layer-real-wrap">
           <img src="mapa.jpg" alt="" class="layer-real-zone" id="real-zone-1" />
           <img src="mapa.jpg" alt="" class="layer-real-zone" id="real-zone-2" />
@@ -711,38 +449,62 @@
           <img src="mapa.jpg" alt="" class="layer-real-zone" id="real-zone-full" />
         </div>
 
-        <!-- Etiqueta y botón de vista -->
+        <!-- Capa 3: Comparador Antes / Después -->
+        <img src="mapa.jpg" alt="" class="layer-img layer-compare" id="layer-compare" />
+        <div class="compare-line" id="compare-line"><div class="compare-handle">⇆</div></div>
+        <input type="range" min="0" max="100" value="50" class="compare-range" id="compare-range" aria-label="Comparar boceto y realista" />
+
+        <!-- Controles superiores -->
         <div class="map-badge">Render 3D · Mirador del Sur (ZMG)</div>
         <div class="map-controls">
+          <button class="btn-toggle" id="btn-compare" type="button">⇆ Antes / Después</button>
           <button class="btn-toggle" id="btn-toggle-view" type="button">Ver Todo Realista</button>
         </div>
 
-        <!-- 4 Pines interactivos -->
+        <!-- 4 Pines principales con ! y tooltip -->
         <button class="hotspot active" id="pin-1" data-zone="1" type="button">
+          <span class="hotspot-tooltip"><strong>Zona del Arroyo</strong>Riesgo de desbordamiento y azolve. ¡Inicia aquí el Semestre 1!</span>
           <span class="alert-pin" id="alert-1">!</span>
-          <span class="hotspot-label">1 • Zona del Arroyo</span>
+          <span class="hotspot-label"><span class="status-icon" id="icon-1"></span>1 • Zona del Arroyo</span>
         </button>
 
         <button class="hotspot locked" id="pin-2" data-zone="2" type="button">
+          <span class="hotspot-tooltip"><strong>Plaza Central</strong>Kiosco y explanada comunitaria. Se desbloquea en el Semestre 2.</span>
           <span class="alert-pin" id="alert-2" style="display:none;">!</span>
-          <span class="hotspot-label">2 • Plaza Central</span>
+          <span class="hotspot-label"><span class="status-icon" id="icon-2">🔒 </span>2 • Plaza Central</span>
         </button>
 
         <button class="hotspot locked" id="pin-3" data-zone="3" type="button">
+          <span class="hotspot-tooltip"><strong>Escuela y Centro Comunitario</strong>Nodo educativo y refugio climático. Se desbloquea en el Semestre 3.</span>
           <span class="alert-pin" id="alert-3" style="display:none;">!</span>
-          <span class="hotspot-label">3 • Escuela y Centro Comunitario</span>
+          <span class="hotspot-label"><span class="status-icon" id="icon-3">🔒 </span>3 • Escuela y Centro Comunitario</span>
         </button>
 
         <button class="hotspot locked" id="pin-4" data-zone="4" type="button">
+          <span class="hotspot-tooltip"><strong>Calle Principal y Talleres</strong>Eje económico local y movilidad peatonal. Se desbloquea en el Semestre 4.</span>
           <span class="alert-pin" id="alert-4" style="display:none;">!</span>
-          <span class="hotspot-label">4 • Calle Principal y Talleres</span>
+          <span class="hotspot-label"><span class="status-icon" id="icon-4">🔒 </span>4 • Calle Principal y Talleres</span>
         </button>
+
+        <!-- Puntos de interés (POI) explorables -->
+        <button class="poi-dot" id="poi-1" data-poi="0" type="button" title="Explorar dato ecológico">🌿</button>
+        <button class="poi-dot" id="poi-2" data-poi="1" type="button" title="Explorar dato comunitario">🏛️</button>
+        <button class="poi-dot" id="poi-3" data-poi="2" type="button" title="Explorar dato energético">☀️</button>
+
+        <!-- Tarjeta flotante para POI -->
+        <div class="poi-card" id="poi-card">
+          <div class="poi-card-head">
+            <span class="poi-card-title" id="poi-title">Dato</span>
+            <button class="poi-card-close" id="poi-close" type="button">✕</button>
+          </div>
+          <p class="poi-card-text" id="poi-text"></p>
+        </div>
       </div>
     </section>
 
     <div class="status-bar">
       <div id="status-text">
-        Haz clic en el pin pulsante <strong>!</strong> de la <strong>Zona del Arroyo</strong> para iniciar el Semestre 1. Meta: <strong>Bienestar Global ≥ 75</strong> con todos los indicadores ≥ 40.
+        Haz clic en el pin pulsante <strong>!</strong> de la <strong>Zona del Arroyo</strong> para iniciar el Semestre 1, o explora los íconos azules del mapa.
       </div>
       <button class="btn-secondary" id="btn-reset" type="button">↺ Reiniciar partida</button>
     </div>
@@ -754,7 +516,7 @@
     <span>Evaluando impacto en la comunidad...</span>
   </div>
 
-  <!-- Modal Principal (Proyectos PAP / Imprevistos / Final) -->
+  <!-- Modal Principal -->
   <div class="modal-backdrop" id="modal-backdrop">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="modal-header">
@@ -775,103 +537,39 @@
   <script>
     const ZONES = [
       {
-        id: 1,
-        name: "Zona del Arroyo",
-        desc: "El arroyo presenta azolve, residuos sólidos y riesgo de desbordamiento en temporada de lluvias. Elige una intervención PAP para comenzar la transformación:",
+        id: 1, name: "Zona del Arroyo",
+        desc: "El arroyo presenta azolve, residuos sólidos y riesgo de desbordamiento en temporada de lluvias. Elige una intervención PAP:",
         options: [
-          {
-            name: "Parque Lineal con Gaviones Verdes",
-            cost: 25,
-            text: "Restauración ecológica del cauce con muros de piedra filtrante, humedales artificiales y vegetación nativa.",
-            delta: { sost: 18, soc: 10, viab: 6 }
-          },
-          {
-            name: "Canalización Rápida de Concreto",
-            cost: 15,
-            text: "Solución técnica económica para desalojar el agua rápido, aunque reduce la absorción natural y la vida del arroyo.",
-            delta: { sost: -4, soc: 4, viab: 14 }
-          },
-          {
-            name: "Colectivo Vecinal de Saneamiento",
-            cost: 20,
-            text: "Talleres de educación ambiental, jornadas de limpieza y señalización comunitaria a lo largo del cauce.",
-            delta: { sost: 12, soc: 15, viab: 8 }
-          }
+          { name: "Parque Lineal con Gaviones Verdes", cost: 25, text: "Restauración ecológica del cauce con muros de piedra filtrante, humedales y vegetación nativa.", delta: { sost: 18, soc: 10, viab: 6 } },
+          { name: "Canalización Rápida de Concreto", cost: 15, text: "Solución económica para desalojar agua rápido, aunque reduce la absorción natural.", delta: { sost: -4, soc: 4, viab: 14 } },
+          { name: "Colectivo Vecinal de Saneamiento", cost: 20, text: "Talleres ambientales, jornadas de limpieza y señalización comunitaria.", delta: { sost: 12, soc: 15, viab: 8 } }
         ]
       },
       {
-        id: 2,
-        name: "Plaza Central",
-        desc: "El kiosco y la explanada son el corazón social de Mirador del Sur, pero necesitan sombra, accesibilidad y reactivación económica local.",
+        id: 2, name: "Plaza Central",
+        desc: "El kiosco y la explanada son el corazón social de Mirador del Sur, pero necesitan sombra, accesibilidad y reactivación local.",
         options: [
-          {
-            name: "Rehabilitación Bioclimática del Kiosco",
-            cost: 25,
-            text: "Integración de jacarandas, bancas sombreadas, iluminación solar y drenaje pluvial permeable.",
-            delta: { sost: 14, soc: 16, viab: 8 }
-          },
-          {
-            name: "Corredor de Tianguis Cultural",
-            cost: 20,
-            text: "Infraestructura ligera y modular para emprendedores, artesanos y eventos comunitarios los fines de semana.",
-            delta: { sost: 6, soc: 18, viab: 12 }
-          },
-          {
-            name: "Estacionamiento y Explanada Simple",
-            cost: 15,
-            text: "Reordenamiento vial básico con piso de concreto estampado y pocos árboles nuevos.",
-            delta: { sost: -3, soc: 6, viab: 15 }
-          }
+          { name: "Rehabilitación Bioclimática del Kiosco", cost: 25, text: "Jacarandas, bancas sombreadas, iluminación solar y drenaje pluvial permeable.", delta: { sost: 14, soc: 16, viab: 8 } },
+          { name: "Corredor de Tianguis Cultural", cost: 20, text: "Infraestructura ligera y modular para emprendedores y artesanos locales.", delta: { sost: 6, soc: 18, viab: 12 } },
+          { name: "Estacionamiento y Explanada Simple", cost: 15, text: "Reordenamiento vial básico con piso de concreto estampado y pocos árboles.", delta: { sost: -3, soc: 6, viab: 15 } }
         ]
       },
       {
-        id: 3,
-        name: "Escuela y Centro Comunitario",
-        desc: "El patio cívico con techumbre puede convertirse en un refugio climático y un nodo educativo abierto para toda la colonia.",
+        id: 3, name: "Escuela y Centro Comunitario",
+        desc: "El patio cívico con techumbre puede convertirse en un refugio climático y nodo educativo abierto para la colonia.",
         options: [
-          {
-            name: "Azotea Solar y Captación Pluvial",
-            cost: 30,
-            text: "Paneles solares sobre la techumbre, cisterna de lluvia y laboratorio escolar de sustentabilidad.",
-            delta: { sost: 20, soc: 10, viab: 10 }
-          },
-          {
-            name: "Biblioteca y Aula Abierta PAP",
-            cost: 22,
-            text: "Espacio comunitario de lectura, asesorías escolares y cómputo para jóvenes por las tardes.",
-            delta: { sost: 8, soc: 20, viab: 8 }
-          },
-          {
-            name: "Mantenimiento Básico de Pintura",
-            cost: 12,
-            text: "Rehabilitación rápida de fachadas y mallas perimetrales con bajo presupuesto.",
-            delta: { sost: 2, soc: 7, viab: 12 }
-          }
+          { name: "Azotea Solar y Captación Pluvial", cost: 30, text: "Paneles solares en la techumbre, cisterna de lluvia y laboratorio escolar.", delta: { sost: 20, soc: 10, viab: 10 } },
+          { name: "Biblioteca y Aula Abierta PAP", cost: 22, text: "Espacio comunitario de lectura, asesorías escolares y cómputo juvenil.", delta: { sost: 8, soc: 20, viab: 8 } },
+          { name: "Mantenimiento Básico de Pintura", cost: 12, text: "Rehabilitación rápida de fachadas y mallas perimetrales.", delta: { sost: 2, soc: 7, viab: 12 } }
         ]
       },
       {
-        id: 4,
-        name: "Calle Principal y Talleres",
-        desc: "Los comercios y talleres locales sostienen la economía barrial, pero enfrentan tráfico desordenado y falta de banquetas seguras.",
+        id: 4, name: "Calle Principal y Talleres",
+        desc: "Los comercios y talleres sostienen la economía barrial, pero enfrentan tráfico desordenado y banquetas inseguras.",
         options: [
-          {
-            name: "Calle Completa y Ciclovía Local",
-            cost: 28,
-            text: "Banquetas amplias, cruces peatonales seguros, arbolado urbano y estacionamiento regulado para talleres.",
-            delta: { sost: 15, soc: 16, viab: 10 }
-          },
-          {
-            name: "Red de Energía para Microtalleres",
-            cost: 24,
-            text: "Paneles fotovoltaicos compartidos e incentivos de economía circular para negocios locales.",
-            delta: { sost: 14, soc: 10, viab: 16 }
-          },
-          {
-            name: "Bacheo y Balizamiento Exprés",
-            cost: 14,
-            text: "Reparación rápida de carpeta asfáltica y pintura en pasos peatonales.",
-            delta: { sost: 2, soc: 6, viab: 14 }
-          }
+          { name: "Calle Completa y Ciclovía Local", cost: 28, text: "Banquetas amplias, cruces peatonales seguros y arbolado urbano.", delta: { sost: 15, soc: 16, viab: 10 } },
+          { name: "Red de Energía para Microtalleres", cost: 24, text: "Paneles fotovoltaicos compartidos e incentivos de economía circular.", delta: { sost: 14, soc: 10, viab: 16 } },
+          { name: "Bacheo y Balizamiento Exprés", cost: 14, text: "Reparación rápida de asfalto y pintura en pasos peatonales.", delta: { sost: 2, soc: 6, viab: 14 } }
         ]
       }
     ];
@@ -903,22 +601,38 @@
       }
     ];
 
+    const POIS = [
+      {
+        title: "🌿 Corredor Ripario Natural",
+        text: "El arroyo conecta aguas arriba con el bosque urbano; recuperar su vegetación reduce hasta en 3°C la temperatura local y filtra el agua de lluvia.",
+        left: "16%", top: "44%"
+      },
+      {
+        title: "🏛️ Kiosco Histórico",
+        text: "Construido por los primeros vecinos, es el punto de reunión para fiestas patronales, asambleas y comercio de fin de semana.",
+        left: "53%", top: "66%"
+      },
+      {
+        title: "☀️ Potencial Solar en Techos",
+        text: "Los talleres y comercios de la calle principal reciben más de 6 horas de radiación solar directa al día: ideal para energía comunitaria.",
+        left: "86%", top: "42%"
+      }
+    ];
+
     let state = {};
     let forceFullRealistic = false;
+    let isComparing = false;
     let modalMode = null;
 
     function initGame() {
-      state = {
-        semester: 1,
-        credits: 100,
-        sost: 50,
-        soc: 50,
-        viab: 50,
-        completed: []
-      };
+      state = { semester: 1, credits: 100, sost: 50, soc: 50, viab: 50, completed: [] };
       forceFullRealistic = false;
+      isComparing = false;
+      document.getElementById("map-stage").classList.remove("comparing");
+      document.getElementById("btn-compare").classList.remove("active");
       document.getElementById("btn-toggle-view").textContent = "Ver Todo Realista";
       document.getElementById("btn-toggle-view").classList.remove("active");
+      document.getElementById("poi-card").classList.remove("open");
       updateUI();
       closeModal();
     }
@@ -932,7 +646,6 @@
       document.getElementById("hud-credits").textContent = `🪙 ${state.credits} cr.`;
       document.getElementById("hud-global-val").textContent = global;
 
-      // 10-segment bar
       const segWrap = document.getElementById("hud-segments");
       segWrap.innerHTML = "";
       const activeCount = Math.round(global / 10);
@@ -947,39 +660,33 @@
         segWrap.appendChild(d);
       }
 
-      // Sub-metrics
       ["sost", "soc", "viab"].forEach(k => {
         document.getElementById(`val-${k}`).textContent = state[k];
         document.getElementById(`bar-${k}`).style.width = `${state[k]}%`;
       });
 
-      // Realistic map layers
-      const fullEl = document.getElementById("real-zone-full");
-      if (forceFullRealistic) {
-        fullEl.classList.add("revealed");
-      } else {
-        fullEl.classList.remove("revealed");
-      }
+      document.getElementById("real-zone-full").classList.toggle("revealed", forceFullRealistic);
 
       ZONES.forEach(z => {
         const layer = document.getElementById(`real-zone-${z.id}`);
         const pin = document.getElementById(`pin-${z.id}`);
-        const alert = document.getElementById(`alert-${z.id}`);
+        const alertEl = document.getElementById(`alert-${z.id}`);
+        const iconEl = document.getElementById(`icon-${z.id}`);
         const isDone = state.completed.includes(z.id);
         const isCurrent = state.semester === z.id && state.completed.length < 4;
 
         layer.classList.toggle("revealed", isDone);
         pin.classList.toggle("done", isDone);
         pin.classList.toggle("active", isCurrent);
-        pin.classList.toggle("locked", !isCurrent);
-        alert.style.display = isCurrent ? "grid" : "none";
+        pin.classList.toggle("locked", !isCurrent && !isDone);
+        alertEl.style.display = isCurrent ? "grid" : "none";
+        iconEl.textContent = isDone ? "✓ " : isCurrent ? "" : "🔒 ";
       });
 
-      // Status bar message
       const statusEl = document.getElementById("status-text");
       if (state.completed.length < 4) {
         const z = ZONES[state.semester - 1];
-        statusEl.innerHTML = `Haz clic en el pin pulsante <strong>!</strong> de <strong>${z.name}</strong> para elegir el proyecto del Semestre ${state.semester}. Meta: <strong>Bienestar Global ≥ 75</strong> con todos los indicadores ≥ 40.`;
+        statusEl.innerHTML = `Haz clic en el pin pulsante <strong>!</strong> de <strong>${z.name}</strong> para el Semestre ${state.semester}, o explora los íconos azules del mapa.`;
       } else {
         statusEl.innerHTML = `¡Completaste los <strong>4 semestres</strong>! Bienestar Global final: <strong>${global}</strong>.`;
       }
@@ -989,6 +696,7 @@
       if (zoneId !== state.semester || state.completed.includes(zoneId)) return;
       const zone = ZONES.find(z => z.id === zoneId);
       modalMode = "zone";
+      document.getElementById("poi-card").classList.remove("open");
       document.getElementById("modal-eyebrow").textContent = `Semestre ${state.semester} · Proyecto PAP`;
       document.getElementById("modal-title").textContent = `${zone.id}. ${zone.name}`;
       document.getElementById("modal-desc").textContent = zone.desc;
@@ -997,7 +705,6 @@
 
       const grid = document.getElementById("modal-options");
       grid.innerHTML = "";
-
       zone.options.forEach(opt => {
         const card = document.createElement("div");
         card.className = "option-card";
@@ -1016,7 +723,6 @@
         card.addEventListener("click", () => applyProject(zone.id, opt));
         grid.appendChild(card);
       });
-
       document.getElementById("modal-backdrop").classList.add("open");
     }
 
@@ -1033,16 +739,12 @@
       closeModal();
       updateUI();
 
-      // Suspense pacing before surprise event or final evaluation
       const toast = document.getElementById("suspense-toast");
       toast.classList.add("show");
       setTimeout(() => {
         toast.classList.remove("show");
-        if (state.completed.length < 4) {
-          openEventModal();
-        } else {
-          openResultModal();
-        }
+        if (state.completed.length < 4) openEventModal();
+        else openResultModal();
       }, 1500);
     }
 
@@ -1083,7 +785,6 @@
         });
         grid.appendChild(card);
       });
-
       document.getElementById("modal-backdrop").classList.add("open");
     }
 
@@ -1094,14 +795,12 @@
       document.getElementById("modal-eyebrow").textContent = "Evaluación Final · Semestre 4";
       document.getElementById("modal-title").textContent = won ? "🏆 ¡Mirador del Sur Transformado!" : "⚠️ Transformación Parcial";
       document.getElementById("modal-desc").textContent = won
-        ? `Lograste un Bienestar Global de ${global} puntos manteniendo todos los indicadores equilibrados. La colonia completó su transición de boceto a realidad sustentable.`
-        : `Alcanzaste un Bienestar Global de ${global} puntos (meta: ≥ 75 con cada indicador ≥ 40). Puedes reiniciar para probar otra estrategia PAP.`;
-
+        ? `Lograste un Bienestar Global de ${global} puntos manteniendo todos los indicadores equilibrados.`
+        : `Alcanzaste un Bienestar Global de ${global} puntos (meta: ≥ 75 con cada indicador ≥ 40).`;
       document.getElementById("modal-close").style.display = "block";
       document.getElementById("modal-back").style.display = "none";
 
-      const grid = document.getElementById("modal-options");
-      grid.innerHTML = `
+      document.getElementById("modal-options").innerHTML = `
         <div class="option-card" style="cursor:default; background:#f8fafc;">
           <div class="deltas" style="justify-content:center; gap:10px;">
             <span class="delta pos">Bienestar Global: ${global}</span>
@@ -1112,9 +811,7 @@
           </div>
         </div>
       `;
-
-      const footer = document.getElementById("modal-footer");
-      footer.innerHTML = `<button class="btn-primary" type="button" onclick="initGame()">↺ Jugar de nuevo</button>`;
+      document.getElementById("modal-footer").innerHTML = `<button class="btn-primary" type="button" onclick="initGame()">↺ Jugar de nuevo</button>`;
       document.getElementById("modal-backdrop").classList.add("open");
     }
 
@@ -1127,9 +824,38 @@
       modalMode = null;
     }
 
-    // Event listeners
+    // Listeners de pines y POIs
     document.querySelectorAll(".hotspot").forEach(btn => {
       btn.addEventListener("click", () => openZoneModal(Number(btn.dataset.zone)));
+    });
+
+    document.querySelectorAll(".poi-dot").forEach(dot => {
+      dot.addEventListener("click", () => {
+        const poi = POIS[Number(dot.dataset.poi)];
+        const card = document.getElementById("poi-card");
+        document.getElementById("poi-title").textContent = poi.title;
+        document.getElementById("poi-text").textContent = poi.text;
+        card.style.left = `min(calc(${poi.left} + 20px), calc(100% - 255px))`;
+        card.style.top = `max(58px, calc(${poi.top} - 60px))`;
+        card.classList.add("open");
+      });
+    });
+    document.getElementById("poi-close").addEventListener("click", () => {
+      document.getElementById("poi-card").classList.remove("open");
+    });
+
+    // Comparador Antes / Después
+    const compareRange = document.getElementById("compare-range");
+    compareRange.addEventListener("input", () => {
+      const val = compareRange.value;
+      document.getElementById("layer-compare").style.clipPath = `inset(0 ${100 - val}% 0 0)`;
+      document.getElementById("compare-line").style.left = `${val}%`;
+    });
+
+    document.getElementById("btn-compare").addEventListener("click", () => {
+      isComparing = !isComparing;
+      document.getElementById("map-stage").classList.toggle("comparing", isComparing);
+      document.getElementById("btn-compare").classList.toggle("active", isComparing);
     });
 
     document.getElementById("btn-toggle-view").addEventListener("click", () => {
@@ -1144,7 +870,10 @@
     document.getElementById("modal-close").addEventListener("click", () => { if (modalMode !== "event") closeModal(); });
     document.getElementById("modal-back").addEventListener("click", closeModal);
     document.addEventListener("keydown", e => {
-      if (e.key === "Escape" && modalMode && modalMode !== "event") closeModal();
+      if (e.key === "Escape") {
+        document.getElementById("poi-card").classList.remove("open");
+        if (modalMode && modalMode !== "event") closeModal();
+      }
     });
 
     initGame();
