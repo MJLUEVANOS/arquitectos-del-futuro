@@ -567,6 +567,7 @@
           </div>
           <div class="segments" id="hud-segments"></div>
         </div>
+        <button class="btn-toggle" id="btn-audio" type="button" title="Activar o silenciar música y sonidos">🔊 Audio: ON</button>
         <span class="pill pill-credits" id="hud-credits">🪙 100 cr.</span>
       </div>
     </div>
@@ -834,6 +835,176 @@
       { title: "☀️ Potencial Solar en Techos", text: "Los talleres y comercios de la calle principal reciben más de 6 horas de radiación solar directa al día: ideal para energía comunitaria.", left: "86%", top: "42%" }
     ];
 
+    // =========================================================
+    // MOTOR DE AUDIO (Web Audio API - sin archivos externos)
+    // =========================================================
+    let audioCtx = null;
+    let audioEnabled = true;
+    let bgmInterval = null;
+
+    function ensureAudio() {
+      if (!audioEnabled) return false;
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return false;
+        audioCtx = new AudioContext();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      return true;
+    }
+
+    function createNoiseBuffer(seconds = 2) {
+      const bufferSize = audioCtx.sampleRate * seconds;
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const output = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        output[i] = Math.random() * 2 - 1;
+      }
+      return buffer;
+    }
+
+    function playWaterSound() {
+      if (!ensureAudio()) return;
+      const src = audioCtx.createBufferSource();
+      src.buffer = createNoiseBuffer(1.8);
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.setValueAtTime(750, audioCtx.currentTime);
+      filter.frequency.exponentialRampToValueAtTime(1150, audioCtx.currentTime + 0.9);
+      filter.frequency.exponentialRampToValueAtTime(600, audioCtx.currentTime + 1.8);
+      filter.Q.value = 1.6;
+
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      gain.gain.linearRampToValueAtTime(0.11, audioCtx.currentTime + 0.3);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.8);
+
+      src.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
+      src.start();
+    }
+
+    function playLeavesWindSound() {
+      if (!ensureAudio()) return;
+      const src = audioCtx.createBufferSource();
+      src.buffer = createNoiseBuffer(2.0);
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(380, audioCtx.currentTime);
+      filter.frequency.exponentialRampToValueAtTime(920, audioCtx.currentTime + 1.0);
+      filter.frequency.exponentialRampToValueAtTime(320, audioCtx.currentTime + 2.0);
+
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      gain.gain.linearRampToValueAtTime(0.09, audioCtx.currentTime + 0.45);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 2.0);
+
+      src.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
+      src.start();
+    }
+
+    function playTone(freq, duration = 0.22, type = "sine", vol = 0.08, delay = 0) {
+      if (!ensureAudio()) return;
+      const t = audioCtx.currentTime + delay;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t);
+      gain.gain.setValueAtTime(0.001, t);
+      gain.gain.linearRampToValueAtTime(vol, t + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + duration);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(t);
+      osc.stop(t + duration + 0.05);
+    }
+
+    const SFX = {
+      click: () => playTone(520, 0.09, "triangle", 0.05),
+      poi: () => { playTone(660, 0.14, "sine", 0.06); playTone(880, 0.18, "sine", 0.05, 0.07); },
+      build: () => {
+        playTone(440, 0.16, "triangle", 0.07, 0);
+        playTone(554.37, 0.16, "triangle", 0.07, 0.08);
+        playTone(659.25, 0.28, "triangle", 0.08, 0.16);
+      },
+      zone1: () => playWaterSound(),
+      zone2: () => playLeavesWindSound(),
+      zone3: () => {
+        playTone(880, 0.35, "sine", 0.06, 0);
+        playTone(1174.66, 0.4, "sine", 0.05, 0.1);
+        playTone(1318.51, 0.45, "sine", 0.04, 0.2);
+      },
+      zone4: () => {
+        playTone(392, 0.12, "triangle", 0.06, 0);
+        playTone(523.25, 0.22, "triangle", 0.07, 0.1);
+      },
+      error: () => {
+        playTone(240, 0.18, "sawtooth", 0.045, 0);
+        playTone(180, 0.26, "sawtooth", 0.045, 0.14);
+      },
+      win: () => {
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((f, i) => playTone(f, 0.32, "triangle", 0.07, i * 0.12));
+      },
+      gameover: () => {
+        const notes = [330, 293.66, 261.63, 196];
+        notes.forEach((f, i) => playTone(f, 0.35, "triangle", 0.06, i * 0.18));
+      }
+    };
+
+    const BGM_CHORDS = [
+      [261.63, 329.63, 392.00], // C
+      [220.00, 261.63, 329.63], // Am
+      [174.61, 220.00, 261.63], // F
+      [196.00, 246.94, 293.66]  // G
+    ];
+    let chordStep = 0;
+
+    function startBGM() {
+      if (bgmInterval || !audioEnabled) return;
+      bgmInterval = setInterval(() => {
+        if (!audioEnabled || !audioCtx || audioCtx.state !== "running") return;
+        const chord = BGM_CHORDS[chordStep % BGM_CHORDS.length];
+        chord.forEach((freq, i) => {
+          playTone(freq, 2.1, "sine", 0.022, i * 0.08);
+        });
+        chordStep++;
+      }, 2400);
+    }
+
+    function stopBGM() {
+      if (bgmInterval) {
+        clearInterval(bgmInterval);
+        bgmInterval = null;
+      }
+    }
+
+    const btnAudio = document.getElementById("btn-audio");
+    if (btnAudio) {
+      btnAudio.addEventListener("click", () => {
+        audioEnabled = !audioEnabled;
+        btnAudio.textContent = audioEnabled ? "🔊 Audio: ON" : "🔇 Audio: OFF";
+        btnAudio.classList.toggle("active", !audioEnabled);
+        if (audioEnabled) {
+          ensureAudio();
+          startBGM();
+          SFX.click();
+        } else {
+          stopBGM();
+        }
+      });
+    }
+
+    document.addEventListener("pointerdown", () => {
+      if (audioEnabled && !audioCtx) {
+        ensureAudio();
+        startBGM();
+      }
+    }, { once: true });
+
+    // =========================================================
+    // LÓGICA DEL JUEGO
+    // =========================================================
     let state = {};
     let forceFullRealistic = false;
     let isComparing = false;
@@ -944,6 +1115,7 @@
         return;
       }
 
+      SFX.click();
       modalMode = "zone";
       document.getElementById("poi-card").classList.remove("open");
       document.getElementById("modal-eyebrow").textContent = `Semestre ${state.semester} · Proyecto PAP`;
@@ -979,6 +1151,7 @@
     }
 
     function openGameOverModal(zone, minCost) {
+      SFX.gameover();
       const missing = minCost - state.credits;
       modalMode = "gameover";
       document.getElementById("poi-card").classList.remove("open");
@@ -1038,6 +1211,9 @@
       state.choices[zoneId] = opt.name;
       state.maintPenalty += opt.maint;
 
+      SFX.build();
+      if (SFX["zone" + zoneId]) SFX["zone" + zoneId]();
+
       closeModal();
       updateUI();
 
@@ -1051,6 +1227,7 @@
     }
 
     function openCreditAlert(projectName, cost) {
+      SFX.error();
       resetCreditAlertStyle();
       const missing = cost - state.credits;
       document.getElementById("credit-alert-text").innerHTML =
@@ -1105,6 +1282,7 @@
           </div>
         `;
         card.addEventListener("click", () => {
+          SFX.click();
           state.credits = Math.max(0, state.credits - opt.cost);
           state.sost = clamp(state.sost + opt.delta.sost);
           state.soc = clamp(state.soc + opt.delta.soc);
@@ -1119,6 +1297,7 @@
     }
 
     function openResultModal() {
+      SFX.win();
       const global = getGlobal();
       const won = global >= 75 && state.sost >= 40 && state.soc >= 40 && state.viab >= 40;
       const missionDone = state.mission.check(state);
@@ -1210,6 +1389,7 @@
 
     document.querySelectorAll(".poi-dot").forEach(dot => {
       dot.addEventListener("click", () => {
+        SFX.poi();
         const poi = POIS[Number(dot.dataset.poi)];
         const card = document.getElementById("poi-card");
         document.getElementById("poi-title").textContent = poi.title;
@@ -1231,12 +1411,14 @@
     });
 
     document.getElementById("btn-compare").addEventListener("click", () => {
+      SFX.click();
       isComparing = !isComparing;
       document.getElementById("map-stage").classList.toggle("comparing", isComparing);
       document.getElementById("btn-compare").classList.toggle("active", isComparing);
     });
 
     document.getElementById("btn-toggle-view").addEventListener("click", () => {
+      SFX.click();
       forceFullRealistic = !forceFullRealistic;
       const btn = document.getElementById("btn-toggle-view");
       btn.textContent = forceFullRealistic ? "Vista Progresiva" : "Ver Todo Arreglado";
@@ -1244,7 +1426,10 @@
       updateUI();
     });
 
-    document.getElementById("btn-reset").addEventListener("click", initGame);
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      SFX.click();
+      initGame();
+    });
     document.getElementById("modal-close").addEventListener("click", () => {
       if (modalMode !== "event" && modalMode !== "gameover") closeModal();
     });
