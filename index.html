@@ -6,274 +6,225 @@
   <title>Arquitectos del Futuro — Mirador del Sur (ITESO)</title>
   <style>
     :root {
-      --iteso-navy: #00205B;
-      --iteso-cyan: #00AEEF;
-      --ink: #1E293B;
+      --iteso-navy: #00205b;
+      --iteso-blue: #003a8c;
+      --iteso-cyan: #00a9e0;
+      --amber: #f59e0b;
+      --amber-dark: #d97706;
+      --emerald: #10b981;
+      --rose: #ef4444;
+      --ink: #1e293b;
       --ink-soft: #475569;
-      --gold: #D97706;
-      --gold-light: #FEF3C7;
-      --green: #16A34A;
-      --green-soft: #DCFCE7;
-      --red: #DC2626;
-      --red-soft: #FEE2E2;
-      --glass: rgba(255, 253, 248, 0.78);
-      --glass-strong: rgba(255, 253, 248, 0.94);
-      --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.08);
-      --shadow-lg: 0 18px 42px rgba(15, 23, 42, 0.16);
+      --bg-warm: #f6f3ec;
+      --glass: rgba(255, 255, 255, 0.82);
+      --glass-strong: rgba(255, 255, 255, 0.94);
+      --border: rgba(0, 32, 91, 0.12);
+      --shadow-sm: 0 4px 14px rgba(0, 32, 91, 0.08);
+      --shadow-lg: 0 18px 48px rgba(0, 32, 91, 0.18);
       --radius: 16px;
-      --radius-lg: 22px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html, body {
-      width: 100%;
-      min-height: 100%;
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(245, 158, 11, 0.10), transparent 40%),
+        radial-gradient(circle at 90% 15%, rgba(0, 169, 224, 0.10), transparent 42%),
+        var(--bg-warm);
       color: var(--ink);
-      background: radial-gradient(circle at 15% 12%, #FEF3C7 0%, #F5F0E6 48%, #E2E8F0 100%);
-      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
-    /* =====================================
-       STICKY GLASSMORPHISM HUD
-       ===================================== */
-    .hud-header {
+    /* Sticky Glassmorphism HUD */
+    .hud {
       position: sticky;
       top: 0;
-      z-index: 60;
+      z-index: 50;
       background: var(--glass);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1.5px solid rgba(15, 23, 42, 0.1);
-      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
-      padding: 10px 16px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 10px 20px;
     }
 
     .hud-inner {
-      max-width: 1200px;
+      max-width: 1280px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px 18px;
+      gap: 12px 20px;
     }
 
-    .hud-brand {
+    .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      min-width: 220px;
+      gap: 12px;
     }
 
-    .hud-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--iteso-navy), #0C4A6E);
-      color: #FFFFFF;
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--iteso-navy), var(--iteso-blue));
+      color: #fff;
       font-weight: 900;
-      font-size: 0.98rem;
+      font-size: 1rem;
       display: grid;
       place-items: center;
-      box-shadow: var(--shadow-sm);
-      flex-shrink: 0;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 10px rgba(0, 32, 91, 0.25);
     }
 
-    .hud-title {
-      font-size: 0.94rem;
+    .brand-title {
+      font-size: 1.02rem;
       font-weight: 800;
-      letter-spacing: -0.01em;
-      color: var(--ink);
+      color: var(--iteso-navy);
       line-height: 1.15;
     }
 
-    .hud-sub {
-      font-size: 0.72rem;
-      font-weight: 600;
+    .brand-sub {
+      font-size: 0.76rem;
       color: var(--ink-soft);
+      font-weight: 500;
     }
 
-    .hud-center {
+    .hud-stats {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 12px 16px;
+      gap: 10px 14px;
     }
 
-    .hud-pill {
+    .pill {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--iteso-navy);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(255, 255, 255, 0.88);
-      border: 1.5px solid rgba(15, 23, 42, 0.12);
-      border-radius: 999px;
-      padding: 5px 12px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--ink);
-      box-shadow: var(--shadow-sm);
     }
 
-    .hud-pill.credits {
-      background: linear-gradient(135deg, #FFFBEB, #FEF3C7);
-      border-color: rgba(217, 119, 6, 0.45);
-      color: #92400E;
+    .pill-credits {
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      border-color: rgba(245, 158, 11, 0.4);
+      color: #92400e;
     }
 
-    .global-box {
+    .global-meter {
       display: flex;
       flex-direction: column;
-      gap: 3px;
-      min-width: 155px;
+      gap: 4px;
+      min-width: 170px;
     }
 
-    .global-label-row {
+    .global-meter-top {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      font-size: 0.68rem;
+      font-size: 0.72rem;
       font-weight: 800;
-      color: var(--ink-soft);
       text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-
-    .global-score-num {
+      letter-spacing: 0.04em;
       color: var(--iteso-navy);
-      font-size: 0.84rem;
-      font-weight: 900;
     }
 
     .segments {
       display: grid;
       grid-template-columns: repeat(10, 1fr);
       gap: 3px;
-      width: 155px;
     }
 
-    .segment {
-      height: 9px;
+    .seg {
+      height: 8px;
       border-radius: 3px;
-      background: rgba(15, 23, 42, 0.12);
-      transition: background-color 0.35s ease;
+      background: rgba(0, 32, 91, 0.12);
+      transition: background 0.35s ease, transform 0.25s ease;
     }
 
-    .segment.filled { background: linear-gradient(180deg, #F59E0B, #D97706); }
-    .segment.filled.high { background: linear-gradient(180deg, #22C55E, #15803D); }
-    .segment.filled.low { background: linear-gradient(180deg, #EF4444, #B91C1C); }
+    .seg.on { background: var(--amber); }
+    .seg.on.good { background: var(--emerald); }
+    .seg.on.low { background: var(--rose); }
 
-    .hud-metrics {
+    .sub-metrics {
+      max-width: 1280px;
+      margin: 8px auto 0;
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(0, 32, 91, 0.1);
     }
 
     .metric-chip {
-      background: rgba(255, 255, 255, 0.86);
-      border: 1.5px solid rgba(15, 23, 42, 0.12);
-      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 10px;
       padding: 5px 10px;
-      min-width: 112px;
-    }
-
-    .metric-top {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      font-size: 0.68rem;
-      font-weight: 800;
-      margin-bottom: 4px;
-      color: var(--ink-soft);
-    }
-
-    .metric-val {
-      color: var(--ink);
-      font-weight: 900;
+      gap: 8px;
       font-size: 0.78rem;
+      min-width: 150px;
     }
 
-    .metric-val.danger { color: var(--red); }
+    .metric-chip .lbl { font-weight: 700; color: var(--ink-soft); }
+    .metric-chip .val { font-weight: 900; color: var(--iteso-navy); margin-left: auto; }
 
-    .metric-bar {
-      width: 100%;
+    .mini-bar {
+      width: 48px;
       height: 6px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.12);
+      border-radius: 99px;
+      background: rgba(0, 32, 91, 0.1);
       overflow: hidden;
     }
 
-    .metric-fill {
+    .mini-fill {
       height: 100%;
-      border-radius: 999px;
-      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+      border-radius: 99px;
+      transition: width 0.4s ease;
     }
 
-    .metric-fill.sustain { background: linear-gradient(90deg, #16A34A, #22C55E); }
-    .metric-fill.social { background: linear-gradient(90deg, #0284C7, #38BDF8); }
-    .metric-fill.viable { background: linear-gradient(90deg, #D97706, #FBBF24); }
-    .metric-fill.low { background: linear-gradient(90deg, #DC2626, #F87171); }
-
-    /* =====================================
-       MAIN 16:9 INTERACTIVE MAP STAGE
-       ===================================== */
-    .game-main {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 16px 16px 36px;
+    /* Main Workspace */
+    .workspace {
+      flex: 1;
+      max-width: 1280px;
+      width: 100%;
+      margin: 18px auto 28px;
+      padding: 0 20px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
     }
 
-    .map-wrapper {
-      position: relative;
-      background: radial-gradient(circle at 20% 15%, rgba(254, 243, 199, 0.7) 0%, rgba(245, 240, 230, 0.94) 55%, rgba(226, 232, 240, 0.9) 100%);
-      border: 1.5px solid rgba(15, 23, 42, 0.14);
-      border-radius: var(--radius-lg);
+    /* Map Stage (Dual Layer: Sketch -> Realistic) */
+    .map-frame {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 12px;
       box-shadow: var(--shadow-lg);
-      overflow: hidden;
-      padding: 10px;
-      user-select: none;
     }
 
     .map-stage {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      min-height: 300px;
       border-radius: 14px;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 42%, #FFFDF8 0%, #F3EFE4 68%, #E6DFD0 100%);
-      border: 1px solid rgba(15, 23, 42, 0.14);
-      box-shadow: inset 0 0 40px rgba(15, 23, 42, 0.05);
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+      background: #eae6dc;
+      user-select: none;
     }
 
-    .map-stage::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
-      background-size: 36px 36px;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .map-wrapper.map-focused .map-stage {
-      transform: scale(1.045);
-      filter: blur(4px) brightness(0.92);
-    }
-
-    /* Dual-Layer Sketch-to-Realistic Image System */
     .layer-img {
       position: absolute;
       inset: 0;
@@ -282,23 +233,20 @@
       object-fit: cover;
       object-position: center;
       pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.65s ease;
     }
 
-    .map-stage.has-image .layer-sketch {
-      opacity: 1;
-    }
-
+    /* Capa base en boceto / blanco y negro */
     .layer-sketch {
-      z-index: 2;
-      filter: grayscale(100%) contrast(1.15) brightness(1.06) sepia(8%);
+      z-index: 1;
+      filter: grayscale(100%) contrast(1.18) brightness(1.06) sepia(10%);
+      transition: opacity 0.6s ease;
     }
 
+    /* Capas realistas por cuadrante */
     .layer-real-wrap {
       position: absolute;
       inset: 0;
-      z-index: 3;
+      z-index: 2;
       pointer-events: none;
     }
 
@@ -313,346 +261,247 @@
       transition: opacity 0.85s ease;
     }
 
-    .map-stage.has-image .layer-real-zone.revealed {
-      opacity: 1;
-    }
+    .layer-real-zone.revealed { opacity: 1; }
 
-    #real-zone-1 { clip-path: polygon(0% 0%, 42% 0%, 42% 100%, 0% 100%); }
-    #real-zone-2 { clip-path: polygon(32% 28%, 60% 28%, 60% 78%, 32% 78%); }
-    #real-zone-3 { clip-path: polygon(45% 0%, 100% 0%, 100% 48%, 45% 48%); }
-    #real-zone-4 { clip-path: polygon(58% 36%, 100% 36%, 100% 100%, 58% 100%); }
-    #real-zone-full { clip-path: none; z-index: 4; }
+    /* Máscaras clip-path para los 4 cuadrantes */
+    #real-zone-1 { clip-path: polygon(0% 0%, 44% 0%, 44% 100%, 0% 100%); }
+    #real-zone-2 { clip-path: polygon(30% 26%, 62% 26%, 62% 82%, 30% 82%); }
+    #real-zone-3 { clip-path: polygon(44% 0%, 100% 0%, 100% 50%, 44% 50%); }
+    #real-zone-4 { clip-path: polygon(56% 36%, 100% 36%, 100% 100%, 56% 100%); }
+    #real-zone-full { clip-path: none; z-index: 3; }
 
-    /* Subtle non-blocking fallback banner inside map bottom-left */
-    .fallback-banner {
-      position: absolute;
-      bottom: 12px;
-      left: 12px;
-      right: 12px;
-      z-index: 32;
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--glass-strong);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1.5px solid rgba(217, 119, 6, 0.38);
-      border-radius: 12px;
-      padding: 8px 12px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--ink);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .fallback-banner.visible {
-      display: flex;
-    }
-
-    /* Top Controls */
-    .map-tag {
+    /* Controles superiores sobre el mapa */
+    .map-badge {
       position: absolute;
       top: 14px;
       left: 14px;
-      z-index: 30;
-      pointer-events: none;
-      background: var(--glass);
+      z-index: 20;
+      background: var(--glass-strong);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      border: 1.5px solid rgba(15, 23, 42, 0.16);
+      border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 0.74rem;
+      padding: 7px 14px;
+      font-size: 0.82rem;
       font-weight: 800;
-      color: var(--ink);
+      color: var(--iteso-navy);
       box-shadow: var(--shadow-sm);
     }
 
-    .map-controls-top {
+    .map-controls {
       position: absolute;
       top: 14px;
       right: 14px;
-      z-index: 35;
+      z-index: 20;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-end;
       gap: 8px;
     }
 
-    .ctrl-pill-btn {
+    .btn-toggle {
       background: var(--glass-strong);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      color: var(--ink);
-      border: 1.5px solid rgba(15, 23, 42, 0.2);
+      border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 0.75rem;
+      padding: 7px 14px;
+      font-size: 0.82rem;
       font-weight: 800;
+      color: var(--iteso-navy);
       cursor: pointer;
       box-shadow: var(--shadow-sm);
-      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
     }
 
-    .ctrl-pill-btn:hover {
-      background: #FFFFFF;
-      border-color: var(--iteso-cyan);
-      transform: translateY(-1px);
+    .btn-toggle:hover { transform: translateY(-1px); }
+    .btn-toggle.active {
+      background: var(--iteso-navy);
+      color: #fff;
+      border-color: var(--iteso-navy);
     }
 
-    .ctrl-pill-btn.primary {
-      background: linear-gradient(135deg, var(--iteso-navy), #0369A1);
-      color: #FFFFFF;
-      border-color: rgba(255, 255, 255, 0.3);
-    }
-
-    .ctrl-pill-btn.primary:hover {
-      background: linear-gradient(135deg, #0C357A, #0284C7);
-    }
-
-    /* Interactive Zone Labels & Pin */
-    .zone-label {
+    /* Hotspots / Pines interactivos */
+    .hotspot {
       position: absolute;
+      z-index: 15;
       transform: translate(-50%, -50%);
-      z-index: 20;
-      background: var(--glass-strong);
-      color: var(--ink);
-      border: 1.5px solid rgba(15, 23, 42, 0.22);
-      border-radius: 999px;
-      padding: 5px 11px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      box-shadow: var(--shadow-sm);
-      cursor: pointer;
-      white-space: nowrap;
-      transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
-    }
-
-    .zone-label:hover {
-      transform: translate(-50%, -55%) scale(1.04);
-      border-color: var(--iteso-cyan);
-    }
-
-    .zone-label.active-zone {
-      border-color: var(--gold);
-      background: #FFFBEB;
-      color: #92400E;
-    }
-
-    .zone-label.completed {
-      border-color: var(--green);
-      background: var(--green-soft);
-      color: #166534;
-    }
-
-    .map-pin-btn {
-      position: absolute;
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #F59E0B, #D97706);
-      color: #FFFFFF;
-      border: 3px solid #FFFFFF;
-      font-size: 1.5rem;
-      font-weight: 900;
-      line-height: 1;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      z-index: 28;
+      gap: 6px;
       cursor: pointer;
-      transform: translate(-50%, -115%);
-      box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7), 0 8px 20px rgba(15, 23, 42, 0.28);
-      animation: pinPulse 1.35s ease-in-out infinite;
-      transition: left 0.45s cubic-bezier(0.22, 1, 0.36, 1), top 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      background: transparent;
+      border: none;
+      padding: 0;
+      transition: transform 0.2s ease;
     }
 
-    .map-pin-btn.hidden { display: none; }
+    .hotspot:hover { transform: translate(-50%, -50%) scale(1.06); }
 
-    @keyframes pinPulse {
-      0%, 100% {
-        transform: translate(-50%, -115%) scale(1);
-        box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.65), 0 8px 20px rgba(15, 23, 42, 0.28);
-      }
-      50% {
-        transform: translate(-50%, -125%) scale(1.08);
-        box-shadow: 0 0 0 14px rgba(245, 158, 11, 0), 0 12px 24px rgba(15, 23, 42, 0.32);
-      }
-    }
-
-    /* Floating Metric Delta Toasts */
-    .floating-deltas {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 40;
-      overflow: hidden;
-    }
-
-    .delta-toast {
-      position: absolute;
-      left: 50%;
-      transform: translate(-50%, 0);
+    .hotspot-label {
       background: var(--glass-strong);
-      border: 1.5px solid rgba(15, 23, 42, 0.16);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(0, 32, 91, 0.16);
+      color: var(--iteso-navy);
+      padding: 5px 12px;
       border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 0.84rem;
-      font-weight: 900;
-      box-shadow: var(--shadow-sm);
+      font-size: 0.78rem;
+      font-weight: 800;
       white-space: nowrap;
-      animation: floatUpFade 1.85s ease-out forwards;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
     }
 
-    .delta-toast.pos { color: #15803D; border-color: rgba(22, 163, 74, 0.45); }
-    .delta-toast.neg { color: #B91C1C; border-color: rgba(220, 38, 38, 0.45); }
-
-    @keyframes floatUpFade {
-      0% { opacity: 0; transform: translate(-50%, 10px) scale(0.92); }
-      18% { opacity: 1; transform: translate(-50%, -8px) scale(1); }
-      100% { opacity: 0; transform: translate(-50%, -68px) scale(0.98); }
+    .hotspot.active .hotspot-label {
+      border-color: var(--amber);
+      background: #fffbeb;
+      color: #92400e;
     }
 
-    /* =====================================
-       BOTTOM GUIDE & SUSPENSE BANNER
-       ===================================== */
-    .guide-bar {
+    .hotspot.done .hotspot-label {
+      border-color: var(--emerald);
+      background: #ecfdf5;
+      color: #065f46;
+    }
+
+    .hotspot.locked {
+      cursor: default;
+      opacity: 0.85;
+    }
+
+    .alert-pin {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fbbf24, var(--amber-dark));
+      color: #fff;
+      font-size: 1.55rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.65), 0 8px 20px rgba(0, 0, 0, 0.25);
+      animation: pulsePin 1.7s infinite;
+    }
+
+    @keyframes pulsePin {
+      0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7), 0 8px 20px rgba(0, 0, 0, 0.25); }
+      70% { box-shadow: 0 0 0 18px rgba(245, 158, 11, 0), 0 8px 20px rgba(0, 0, 0, 0.25); }
+      100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0), 0 8px 20px rgba(0, 0, 0, 0.25); }
+    }
+
+    /* Coordenadas de las 4 zonas */
+    #pin-1 { left: 24%; top: 62%; }
+    #pin-2 { left: 46%; top: 52%; }
+    #pin-3 { left: 64%; top: 28%; }
+    #pin-4 { left: 78%; top: 58%; }
+
+    /* Banner inferior de estado */
+    .status-bar {
+      background: var(--glass-strong);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 18px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      background: var(--glass-strong);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1.5px solid rgba(15, 23, 42, 0.14);
-      border-radius: var(--radius);
-      padding: 14px 18px;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--ink-soft);
       box-shadow: var(--shadow-sm);
-      transition: background-color 0.3s ease, border-color 0.3s ease;
     }
 
-    .guide-bar.success {
-      background: rgba(220, 252, 231, 0.94);
-      border-color: rgba(22, 163, 74, 0.45);
-      color: #14532D;
-    }
+    .status-bar strong { color: var(--iteso-navy); }
 
-    .guide-bar.warning {
-      background: rgba(254, 243, 199, 0.96);
-      border-color: rgba(217, 119, 6, 0.72);
-      color: #78350F;
-      animation: warningPulse 0.85s ease-in-out infinite;
-    }
-
-    @keyframes warningPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.35); }
-      50% { box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); }
-    }
-
-    .guide-text {
-      font-size: 0.9rem;
-      line-height: 1.45;
-      flex: 1 1 300px;
-    }
-
-    .guide-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    /* =====================================
-       BUTTONS
-       ===================================== */
-    .btn {
-      appearance: none;
-      border: 1.5px solid transparent;
-      border-radius: 12px;
-      padding: 9px 16px;
-      font-size: 0.85rem;
-      font-weight: 800;
+    .btn-secondary {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--iteso-navy);
       cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
-      display: inline-flex;
+    }
+
+    .btn-secondary:hover { background: #f1f5f9; }
+
+    /* Banner de suspenso */
+    .suspense-toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 80;
+      background: var(--iteso-navy);
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 6px;
+      gap: 10px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
     }
 
-    .btn:active { transform: scale(0.97); }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--iteso-navy), #0369A1);
-      color: #FFFFFF;
-      box-shadow: 0 6px 16px rgba(0, 32, 91, 0.22);
+    .suspense-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
 
-    .btn-primary:hover {
-      background: linear-gradient(135deg, #0C357A, #0284C7);
-      transform: translateY(-1px);
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2.5px solid rgba(255, 255, 255, 0.3);
+      border-top-color: var(--amber);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
     }
 
-    .btn-gold {
-      background: linear-gradient(135deg, #F59E0B, #D97706);
-      color: #FFFFFF;
-      box-shadow: 0 6px 16px rgba(217, 119, 6, 0.26);
-    }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
-    .btn-gold:hover {
-      background: linear-gradient(135deg, #FBBF24, #B45309);
-      transform: translateY(-1px);
-    }
-
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.88);
-      color: var(--ink);
-      border-color: rgba(15, 23, 42, 0.18);
-    }
-
-    .btn-ghost:hover {
-      background: #FFFFFF;
-      border-color: var(--iteso-navy);
-    }
-
-    /* =====================================
-       GLASSMORPHISM MODALS
-       ===================================== */
+    /* Modales con Zoom + Blur */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(15, 23, 42, 0.42);
-      backdrop-filter: blur(5px);
-      -webkit-backdrop-filter: blur(5px);
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
     }
 
-    .modal-backdrop.hidden { display: none; }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
 
     .modal-card {
+      background: #fff;
+      border-radius: 22px;
+      max-width: 720px;
       width: 100%;
-      max-width: 640px;
       max-height: 90vh;
       overflow-y: auto;
-      background: var(--glass-strong);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1.5px solid rgba(255, 255, 255, 0.72);
-      border-radius: var(--radius-lg);
+      padding: 24px 26px;
       box-shadow: var(--shadow-lg);
-      padding: 22px;
-      animation: modalBounceIn 0.32s cubic-bezier(0.22, 1.22, 0.36, 1);
+      border: 1px solid var(--border);
+      transform: scale(0.94);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
     }
 
-    @keyframes modalBounceIn {
-      0% { opacity: 0; transform: scale(0.92) translateY(14px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
-    }
+    .modal-backdrop.open .modal-card { transform: scale(1); }
 
     .modal-header {
       display: flex;
@@ -662,98 +511,63 @@
       margin-bottom: 14px;
     }
 
-    .modal-kicker {
-      display: inline-block;
-      font-size: 0.72rem;
+    .modal-eyebrow {
+      font-size: 0.74rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--gold);
-      background: var(--gold-light);
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 6px;
+      letter-spacing: 0.06em;
+      color: var(--amber-dark);
+      margin-bottom: 4px;
     }
 
     .modal-title {
-      font-size: 1.25rem;
+      font-size: 1.32rem;
       font-weight: 900;
-      color: var(--ink);
+      color: var(--iteso-navy);
       line-height: 1.2;
     }
 
-    .modal-close-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
+    .modal-desc {
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .btn-close {
+      background: #f1f5f9;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--ink-soft);
+      cursor: pointer;
       flex-shrink: 0;
     }
 
-    .icon-btn {
-      border: 1.5px solid rgba(15, 23, 42, 0.16);
-      background: rgba(255, 255, 255, 0.92);
-      color: var(--ink);
-      border-radius: 10px;
-      padding: 6px 10px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
+    .btn-close:hover { background: #e2e8f0; color: var(--iteso-navy); }
 
-    .icon-btn:hover {
-      background: #FFFFFF;
-      border-color: var(--ink);
-    }
-
-    .modal-body {
-      font-size: 0.93rem;
-      line-height: 1.55;
-      color: var(--ink-soft);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .callout {
-      background: rgba(255, 255, 255, 0.88);
-      border-left: 4px solid var(--iteso-cyan);
-      border-radius: 12px;
-      padding: 12px 14px;
-      color: var(--ink);
-    }
-
-    .speaker-box {
-      display: flex;
+    .options-grid {
+      display: grid;
       gap: 12px;
-      align-items: flex-start;
-      background: rgba(255, 255, 255, 0.9);
-      border: 1.5px solid rgba(15, 23, 42, 0.1);
-      border-radius: 14px;
-      padding: 14px;
     }
-
-    .speaker-avatar { font-size: 2rem; line-height: 1; flex-shrink: 0; }
-    .speaker-name { font-size: 0.84rem; font-weight: 900; color: var(--ink); margin-bottom: 4px; }
-
-    .options-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
 
     .option-card {
-      text-align: left;
-      background: rgba(255, 255, 255, 0.94);
-      border: 1.5px solid rgba(15, 23, 42, 0.14);
+      border: 1.5px solid var(--border);
       border-radius: 14px;
-      padding: 14px;
+      padding: 14px 16px;
       cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      background: #fafafa;
+      transition: border-color 0.2s ease, transform 0.15s ease, background 0.2s ease;
     }
 
-    .option-card:hover:not(:disabled) {
-      border-color: var(--iteso-cyan);
-      box-shadow: 0 8px 20px rgba(0, 174, 239, 0.14);
+    .option-card:hover {
+      border-color: var(--iteso-blue);
+      background: #f0f7ff;
       transform: translateY(-1px);
     }
-
-    .option-card:disabled { opacity: 0.52; cursor: not-allowed; }
 
     .option-top {
       display: flex;
@@ -763,949 +577,577 @@
       margin-bottom: 6px;
     }
 
-    .option-title { font-size: 0.96rem; font-weight: 900; color: var(--ink); }
+    .option-name {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--iteso-navy);
+    }
 
-    .cost-tag {
-      background: var(--gold-light);
-      color: #92400E;
-      border-radius: 999px;
+    .option-cost {
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.78rem;
+      font-weight: 800;
       padding: 3px 10px;
-      font-size: 0.75rem;
-      font-weight: 900;
+      border-radius: 999px;
       white-space: nowrap;
     }
 
-    .impact-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-
-    .impact-pill {
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: #F1F5F9;
-      color: #334155;
+    .option-text {
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      line-height: 1.45;
+      margin-bottom: 8px;
     }
 
-    .impact-pill.pos { background: var(--green-soft); color: #166534; }
-    .impact-pill.neg { background: var(--red-soft); color: #991B1B; }
-
-    .modal-footer {
+    .deltas {
       display: flex;
       flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(15, 23, 42, 0.1);
+      gap: 6px;
     }
 
-    .summary-stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    .delta {
+      font-size: 0.73rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #e2e8f0;
+      color: var(--ink);
+    }
+
+    .delta.pos { background: #dcfce7; color: #166534; }
+    .delta.neg { background: #fee2e2; color: #991b1b; }
+
+    .modal-footer {
+      margin-top: 18px;
+      display: flex;
+      justify-content: flex-end;
       gap: 10px;
     }
 
-    .stat-box {
-      background: rgba(255, 255, 255, 0.92);
-      border: 1.5px solid rgba(15, 23, 42, 0.1);
-      border-radius: 12px;
-      padding: 10px;
-      text-align: center;
+    .btn-primary {
+      background: linear-gradient(135deg, var(--iteso-navy), var(--iteso-blue));
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
     }
 
-    .stat-box .num { font-size: 1.35rem; font-weight: 900; color: var(--iteso-navy); }
-    .stat-box .lbl { font-size: 0.72rem; font-weight: 700; color: var(--ink-soft); }
+    .btn-primary:hover { opacity: 0.94; }
 
-    @media (max-width: 640px) {
-      .metric-chip { min-width: 96px; flex: 1 1 30%; }
-      .map-tag { top: 10px; left: 10px; font-size: 0.62rem; padding: 4px 10px; }
-      .map-controls-top { top: 10px; right: 10px; gap: 6px; }
-      .ctrl-pill-btn { font-size: 0.64rem; padding: 4px 10px; }
-      .map-pin-btn { width: 38px; height: 38px; font-size: 1.25rem; }
-      .zone-label { font-size: 0.58rem; padding: 3px 7px; }
-      .fallback-banner { flex-direction: column; align-items: flex-start; font-size: 0.7rem; }
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hud { padding: 10px 12px; }
+      .workspace { padding: 0 10px; }
+      .hotspot-label { font-size: 0.68rem; padding: 3px 8px; }
+      .alert-pin { width: 34px; height: 34px; font-size: 1.2rem; }
+      .map-badge, .btn-toggle { font-size: 0.72rem; padding: 5px 10px; }
     }
   </style>
 </head>
 <body>
-  <!-- STICKY TOP HUD -->
-  <header class="hud-header">
+
+  <!-- HUD STICKY -->
+  <header class="hud">
     <div class="hud-inner">
-      <div class="hud-brand">
-        <div class="hud-logo">AF</div>
+      <div class="brand">
+        <div class="brand-badge">AF</div>
         <div>
-          <div class="hud-title">Arquitectos del Futuro — Mirador del Sur (ITESO)</div>
-          <div class="hud-sub">Simulador urbano • Proyecto de Aplicación Profesional (ITESO)</div>
+          <div class="brand-title">Arquitectos del Futuro — Mirador del Sur</div>
+          <div class="brand-sub">Simulador urbano · Proyecto de Aplicación Profesional (ITESO)</div>
         </div>
       </div>
 
-      <div class="hud-center">
-        <div class="hud-pill" id="hud-semester">Semestre 1 / 4</div>
-        <div class="global-box">
-          <div class="global-label-row">
-            <span>BIENESTAR GLOBAL</span>
-            <span class="global-score-num" id="hud-global-score">50</span>
-          </div>
-          <div class="segments" id="global-segments" aria-label="Barra de Bienestar Global"></div>
-        </div>
-        <div class="hud-pill credits" id="hud-credits">💰 100 cr.</div>
-      </div>
+      <div class="hud-stats">
+        <span class="pill" id="hud-semester">Semestre 1 / 4</span>
 
-      <div class="hud-metrics">
-        <div class="metric-chip">
-          <div class="metric-top">
-            <span>Sostenibilidad</span>
-            <span class="metric-val" id="val-sustain">50</span>
+        <div class="global-meter">
+          <div class="global-meter-top">
+            <span>Bienestar Global</span>
+            <span id="hud-global-val">50</span>
           </div>
-          <div class="metric-bar"><div class="metric-fill sustain" id="bar-sustain" style="width:50%"></div></div>
+          <div class="segments" id="hud-segments"></div>
         </div>
-        <div class="metric-chip">
-          <div class="metric-top">
-            <span>Social</span>
-            <span class="metric-val" id="val-social">50</span>
-          </div>
-          <div class="metric-bar"><div class="metric-fill social" id="bar-social" style="width:50%"></div></div>
-        </div>
-        <div class="metric-chip">
-          <div class="metric-top">
-            <span>Viabilidad</span>
-            <span class="metric-val" id="val-viable">50</span>
-          </div>
-          <div class="metric-bar"><div class="metric-fill viable" id="bar-viable" style="width:50%"></div></div>
-        </div>
+
+        <span class="pill pill-credits" id="hud-credits">🪙 100 cr.</span>
+      </div>
+    </div>
+
+    <div class="sub-metrics">
+      <div class="metric-chip">
+        <span class="lbl">Sostenibilidad</span>
+        <div class="mini-bar"><div class="mini-fill" id="bar-sost" style="width:50%; background:#10b981;"></div></div>
+        <span class="val" id="val-sost">50</span>
+      </div>
+      <div class="metric-chip">
+        <span class="lbl">Social</span>
+        <div class="mini-bar"><div class="mini-fill" id="bar-soc" style="width:50%; background:#00a9e0;"></div></div>
+        <span class="val" id="val-soc">50</span>
+      </div>
+      <div class="metric-chip">
+        <span class="lbl">Viabilidad</span>
+        <div class="mini-bar"><div class="mini-fill" id="bar-viab" style="width:50%; background:#f59e0b;"></div></div>
+        <span class="val" id="val-viab">50</span>
       </div>
     </div>
   </header>
 
-  <!-- MAIN 16:9 INTERACTIVE MAP STAGE -->
-  <main class="game-main">
-    <section class="map-wrapper" id="map-wrapper">
-      <div class="map-tag">Render 3D · Mirador del Sur (ZMG)</div>
-      <div class="map-controls-top">
-        <button id="btn-toggle-view" class="ctrl-pill-btn primary" type="button">Ver Todo Realista</button>
-      </div>
-      <div class="floating-deltas" id="floating-deltas"></div>
+  <!-- ÁREA PRINCIPAL -->
+  <main class="workspace">
+    <section class="map-frame">
+      <div class="map-stage" id="map-stage">
+        <!-- Capa 1: Base en boceto / blanco y negro -->
+        <img src="mapa.jpg" alt="Mirador del Sur - Boceto" class="layer-img layer-sketch" />
 
-      <div class="map-stage has-image" id="map-stage">
-        <!-- Base Sketch Layer (NO crossOrigin attribute) -->
-        <img id="layer-sketch" class="layer-img layer-sketch" src="mapa.jpg" alt="Mapa en boceto de Mirador del Sur" />
-
-        <!-- Top Realistic Color Layer (masked per quadrant) -->
+        <!-- Capa 2: Cuadrantes realistas a color -->
         <div class="layer-real-wrap">
-          <img id="real-zone-1" class="layer-img layer-real-zone" src="mapa.jpg" alt="Zona del Arroyo realista" />
-          <img id="real-zone-2" class="layer-img layer-real-zone" src="mapa.jpg" alt="Plaza Central realista" />
-          <img id="real-zone-3" class="layer-img layer-real-zone" src="mapa.jpg" alt="Escuela y Centro Comunitario realista" />
-          <img id="real-zone-4" class="layer-img layer-real-zone" src="mapa.jpg" alt="Calle Principal y Talleres realista" />
-          <img id="real-zone-full" class="layer-img layer-real-zone" src="mapa.jpg" alt="Mapa completo realista" />
+          <img src="mapa.jpg" alt="" class="layer-real-zone" id="real-zone-1" />
+          <img src="mapa.jpg" alt="" class="layer-real-zone" id="real-zone-2" />
+          <img src="mapa.jpg" alt="" class="layer-real-zone" id="real-zone-3" />
+          <img src="mapa.jpg" alt="" class="layer-real-zone" id="real-zone-4" />
+          <img src="mapa.jpg" alt="" class="layer-real-zone" id="real-zone-full" />
         </div>
 
-        <!-- Hidden local file input for graceful fallback -->
-        <input id="local-map-input" type="file" accept="image/*" style="display:none;" />
-
-        <!-- Non-blocking fallback banner shown only if remote URL fails -->
-        <div class="fallback-banner" id="fallback-banner">
-          <span>Si la imagen externa no carga en esta vista previa, usa el botón 📂 para seleccionarla desde tu equipo.</span>
-          <button id="btn-local-upload" class="ctrl-pill-btn" type="button">📂 Cargar imagen</button>
+        <!-- Etiqueta y botón de vista -->
+        <div class="map-badge">Render 3D · Mirador del Sur (ZMG)</div>
+        <div class="map-controls">
+          <button class="btn-toggle" id="btn-toggle-view" type="button">Ver Todo Realista</button>
         </div>
 
-        <!-- Clickable Zone Labels -->
-        <button type="button" id="lbl-1" class="zone-label active-zone" style="left: 24%; top: 62%;">1 • Zona del Arroyo</button>
-        <button type="button" id="lbl-2" class="zone-label" style="left: 46%; top: 52%;">2 • Plaza Central</button>
-        <button type="button" id="lbl-3" class="zone-label" style="left: 64%; top: 28%;">3 • Escuela y Centro Comunitario</button>
-        <button type="button" id="lbl-4" class="zone-label" style="left: 78%; top: 58%;">4 • Calle Principal y Talleres</button>
+        <!-- 4 Pines interactivos -->
+        <button class="hotspot active" id="pin-1" data-zone="1" type="button">
+          <span class="alert-pin" id="alert-1">!</span>
+          <span class="hotspot-label">1 • Zona del Arroyo</span>
+        </button>
 
-        <!-- Pulsing Amber/Orange '!' Action Pin -->
-        <button id="map-pin-btn" class="map-pin-btn" type="button" style="left: 24%; top: 62%;" aria-label="Abrir diagnóstico de la zona">!</button>
+        <button class="hotspot locked" id="pin-2" data-zone="2" type="button">
+          <span class="alert-pin" id="alert-2" style="display:none;">!</span>
+          <span class="hotspot-label">2 • Plaza Central</span>
+        </button>
+
+        <button class="hotspot locked" id="pin-3" data-zone="3" type="button">
+          <span class="alert-pin" id="alert-3" style="display:none;">!</span>
+          <span class="hotspot-label">3 • Escuela y Centro Comunitario</span>
+        </button>
+
+        <button class="hotspot locked" id="pin-4" data-zone="4" type="button">
+          <span class="alert-pin" id="alert-4" style="display:none;">!</span>
+          <span class="hotspot-label">4 • Calle Principal y Talleres</span>
+        </button>
       </div>
     </section>
 
-    <!-- BOTTOM GUIDE & SUSPENSE BANNER -->
-    <section class="guide-bar" id="guide-bar">
-      <div class="guide-text" id="guide-text">
-        Meta: <strong>Bienestar Global ≥ 75</strong> con todos los indicadores <strong>≥ 40</strong>. Si algún indicador llega a <strong>0</strong>, ¡pierdes de inmediato!
+    <div class="status-bar">
+      <div id="status-text">
+        Haz clic en el pin pulsante <strong>!</strong> de la <strong>Zona del Arroyo</strong> para iniciar el Semestre 1. Meta: <strong>Bienestar Global ≥ 75</strong> con todos los indicadores ≥ 40.
       </div>
-      <div class="guide-actions" id="guide-actions">
-        <button class="btn btn-gold" id="btn-banner-start" type="button">Iniciar Proyecto</button>
-      </div>
-    </section>
+      <button class="btn-secondary" id="btn-reset" type="button">↺ Reiniciar partida</button>
+    </div>
   </main>
 
-  <!-- GLASSMORPHISM MODAL -->
-  <div class="modal-backdrop hidden" id="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal-card" id="modal-card"></div>
+  <!-- Toast de suspenso -->
+  <div class="suspense-toast" id="suspense-toast">
+    <div class="spinner"></div>
+    <span>Evaluando impacto en la comunidad...</span>
+  </div>
+
+  <!-- Modal Principal (Proyectos PAP / Imprevistos / Final) -->
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <div>
+          <div class="modal-eyebrow" id="modal-eyebrow">Semestre 1 · Proyecto PAP</div>
+          <h2 class="modal-title" id="modal-title">Título</h2>
+        </div>
+        <button class="btn-close" id="modal-close" type="button" title="Cerrar (Esc)">✕</button>
+      </div>
+      <p class="modal-desc" id="modal-desc"></p>
+      <div class="options-grid" id="modal-options"></div>
+      <div class="modal-footer" id="modal-footer">
+        <button class="btn-secondary" id="modal-back" type="button">← Volver al mapa</button>
+      </div>
+    </div>
   </div>
 
   <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      'use strict';
+    const ZONES = [
+      {
+        id: 1,
+        name: "Zona del Arroyo",
+        desc: "El arroyo presenta azolve, residuos sólidos y riesgo de desbordamiento en temporada de lluvias. Elige una intervención PAP para comenzar la transformación:",
+        options: [
+          {
+            name: "Parque Lineal con Gaviones Verdes",
+            cost: 25,
+            text: "Restauración ecológica del cauce con muros de piedra filtrante, humedales artificiales y vegetación nativa.",
+            delta: { sost: 18, soc: 10, viab: 6 }
+          },
+          {
+            name: "Canalización Rápida de Concreto",
+            cost: 15,
+            text: "Solución técnica económica para desalojar el agua rápido, aunque reduce la absorción natural y la vida del arroyo.",
+            delta: { sost: -4, soc: 4, viab: 14 }
+          },
+          {
+            name: "Colectivo Vecinal de Saneamiento",
+            cost: 20,
+            text: "Talleres de educación ambiental, jornadas de limpieza y señalización comunitaria a lo largo del cauce.",
+            delta: { sost: 12, soc: 15, viab: 8 }
+          }
+        ]
+      },
+      {
+        id: 2,
+        name: "Plaza Central",
+        desc: "El kiosco y la explanada son el corazón social de Mirador del Sur, pero necesitan sombra, accesibilidad y reactivación económica local.",
+        options: [
+          {
+            name: "Rehabilitación Bioclimática del Kiosco",
+            cost: 25,
+            text: "Integración de jacarandas, bancas sombreadas, iluminación solar y drenaje pluvial permeable.",
+            delta: { sost: 14, soc: 16, viab: 8 }
+          },
+          {
+            name: "Corredor de Tianguis Cultural",
+            cost: 20,
+            text: "Infraestructura ligera y modular para emprendedores, artesanos y eventos comunitarios los fines de semana.",
+            delta: { sost: 6, soc: 18, viab: 12 }
+          },
+          {
+            name: "Estacionamiento y Explanada Simple",
+            cost: 15,
+            text: "Reordenamiento vial básico con piso de concreto estampado y pocos árboles nuevos.",
+            delta: { sost: -3, soc: 6, viab: 15 }
+          }
+        ]
+      },
+      {
+        id: 3,
+        name: "Escuela y Centro Comunitario",
+        desc: "El patio cívico con techumbre puede convertirse en un refugio climático y un nodo educativo abierto para toda la colonia.",
+        options: [
+          {
+            name: "Azotea Solar y Captación Pluvial",
+            cost: 30,
+            text: "Paneles solares sobre la techumbre, cisterna de lluvia y laboratorio escolar de sustentabilidad.",
+            delta: { sost: 20, soc: 10, viab: 10 }
+          },
+          {
+            name: "Biblioteca y Aula Abierta PAP",
+            cost: 22,
+            text: "Espacio comunitario de lectura, asesorías escolares y cómputo para jóvenes por las tardes.",
+            delta: { sost: 8, soc: 20, viab: 8 }
+          },
+          {
+            name: "Mantenimiento Básico de Pintura",
+            cost: 12,
+            text: "Rehabilitación rápida de fachadas y mallas perimetrales con bajo presupuesto.",
+            delta: { sost: 2, soc: 7, viab: 12 }
+          }
+        ]
+      },
+      {
+        id: 4,
+        name: "Calle Principal y Talleres",
+        desc: "Los comercios y talleres locales sostienen la economía barrial, pero enfrentan tráfico desordenado y falta de banquetas seguras.",
+        options: [
+          {
+            name: "Calle Completa y Ciclovía Local",
+            cost: 28,
+            text: "Banquetas amplias, cruces peatonales seguros, arbolado urbano y estacionamiento regulado para talleres.",
+            delta: { sost: 15, soc: 16, viab: 10 }
+          },
+          {
+            name: "Red de Energía para Microtalleres",
+            cost: 24,
+            text: "Paneles fotovoltaicos compartidos e incentivos de economía circular para negocios locales.",
+            delta: { sost: 14, soc: 10, viab: 16 }
+          },
+          {
+            name: "Bacheo y Balizamiento Exprés",
+            cost: 14,
+            text: "Reparación rápida de carpeta asfáltica y pintura en pasos peatonales.",
+            delta: { sost: 2, soc: 6, viab: 14 }
+          }
+        ]
+      }
+    ];
 
-      var SEMESTERS = [
-        {
-          num: 1,
-          zone: 'Zona del Arroyo',
-          realId: 'real-zone-1',
-          lblId: 'lbl-1',
-          pinLeft: '24%',
-          pinTop: '62%',
-          avatar: '👵🏽',
-          speaker: 'Doña Martha · Vecina fundadora',
-          problem: 'Cuando llueve fuerte, el arroyo se llena de basura, se desborda y el agua se estanca. Necesitamos soluciones hídricas y áreas verdes que protejan a las familias.',
-          projects: [
-            {
-              id: 'arroyo_verde',
-              name: 'Parque Lineal y Jardines Filtrantes',
-              cost: 55,
-              desc: 'Sanea el cauce, instala gaviones de piedra y crea senderos peatonales seguros con vegetación nativa.',
-              impact: { sustain: 20, social: 16, viable: 8 }
-            },
-            {
-              id: 'captacion',
-              name: 'Sistema de Captación Pluvial Comunitaria',
-              cost: 35,
-              desc: 'Cisternas compartidas y rejillas de retención de residuos para mitigar inundaciones.',
-              impact: { sustain: 14, social: 10, viable: 10 }
-            },
-            {
-              id: 'brigada',
-              name: 'Brigada Rápida de Limpieza y Señalización',
-              cost: 20,
-              desc: 'Jornadas vecinales de saneamiento, retiro de llantas y señalética preventiva.',
-              impact: { sustain: 8, social: 8, viable: 6 }
-            }
-          ],
-          dilemma: {
-            title: 'Lluvia atípica de verano',
-            desc: 'Una tormenta intensa azota la ZMG. El nivel del arroyo subió rápido y varios vecinos piden respuesta inmediata.',
-            optA: {
-              label: 'Opción A: Brigada vecinal de emergencia',
-              desc: 'Movilizar voluntarios y reforzar bordes con costales (-15 cr.).',
-              cost: 15,
-              impact: { sustain: 8, social: 10, viable: -4 }
-            },
-            optB: {
-              label: 'Opción B: Cerrar el paso temporalmente',
-              desc: 'Priorizar la seguridad sin gasto extra, aunque baja la confianza vecinal.',
-              cost: 0,
-              impact: { sustain: -4, social: -8, viable: 4 }
-            }
-          }
-        },
-        {
-          num: 2,
-          zone: 'Plaza Central',
-          realId: 'real-zone-2',
-          lblId: 'lbl-2',
-          pinLeft: '46%',
-          pinTop: '52%',
-          avatar: '🧑🏽‍🔧',
-          speaker: 'Mateo · Tallerista local',
-          problem: 'El kiosco y la plaza perdieron vida comunitaria. Faltan bancas con sombra, iluminación cálida y un espacio para que los jóvenes convivan y emprendan.',
-          projects: [
-            {
-              id: 'kiosco',
-              name: 'Rehabilitación del Kiosco y Mercado Cultural',
-              cost: 55,
-              desc: 'Restaura el kiosco octogonal, ilumina la plaza y habilita puestos de fin de semana para emprendedores.',
-              impact: { sustain: 10, social: 20, viable: 14 }
-            },
-            {
-              id: 'jacarandas',
-              name: 'Corredor de Sombra y Jacarandas',
-              cost: 35,
-              desc: 'Arborización intensiva, riego por goteo y mobiliario urbano reciclado alrededor de la fuente.',
-              impact: { sustain: 14, social: 12, viable: 8 }
-            },
-            {
-              id: 'wifi_bancas',
-              name: 'Bancas Solares y Zona Wi-Fi Abierta',
-              cost: 25,
-              desc: 'Puntos de recarga con energía solar y conectividad gratuita para estudiantes.',
-              impact: { sustain: 8, social: 10, viable: 10 }
-            }
-          ],
-          dilemma: {
-            title: 'Queja por ruido en eventos nocturnos',
-            desc: 'El éxito del mercado cultural atrajo mucha gente, pero algunos adultos mayores reportan ruido después de las 10 p.m.',
-            optA: {
-              label: 'Opción A: Regulación y horarios acordados',
-              desc: 'Realizar una asamblea vecinal y ajustar el sonido y la iluminación (-10 cr.).',
-              cost: 10,
-              impact: { sustain: 4, social: 10, viable: 4 }
-            },
-            optB: {
-              label: 'Opción B: Mantener el horario extendido',
-              desc: 'Sostener las ventas locales aunque baje la armonía entre vecinos.',
-              cost: 0,
-              impact: { sustain: -2, social: -10, viable: 8 }
-            }
-          }
-        },
-        {
-          num: 3,
-          zone: 'Escuela y Centro Comunitario',
-          realId: 'real-zone-3',
-          lblId: 'lbl-3',
-          pinLeft: '64%',
-          pinTop: '28%',
-          avatar: '👩🏽‍🏫',
-          speaker: 'Mtra. Elena · Directora',
-          problem: 'El domo de la cancha cívica requiere mejoras, los salones se calientan demasiado y el centro comunitario necesita equipamiento digital y biblioteca.',
-          projects: [
-            {
-              id: 'techumbre',
-              name: 'Techumbre Solar y Aula Maker',
-              cost: 60,
-              desc: 'Paneles solares sobre el domo para cubrir la electricidad escolar más un espacio digital comunitario.',
-              impact: { sustain: 20, social: 18, viable: 12 }
-            },
-            {
-              id: 'huerto',
-              name: 'Huerto Escolar y Biblioteca Abierta',
-              cost: 35,
-              desc: 'Cultivo agroecológico didáctico con participación de padres de familia y estudiantes.',
-              impact: { sustain: 14, social: 14, viable: 6 }
-            },
-            {
-              id: 'aislamiento',
-              name: 'Pintura Térmica y Ventilación Natural',
-              cost: 25,
-              desc: 'Impermeabilización reflectante y celosías para refrescar las aulas sin alto consumo.',
-              impact: { sustain: 10, social: 8, viable: 8 }
-            }
-          ],
-          dilemma: {
-            title: 'Recorte inesperado de presupuesto escolar',
-            desc: 'Un trámite administrativo retrasó los fondos públicos de mantenimiento para el siguiente mes.',
-            optA: {
-              label: 'Opción A: Cofinanciamiento solidario PAP',
-              desc: 'Aportar fondos del proyecto para no frenar los talleres (-15 cr.).',
-              cost: 15,
-              impact: { sustain: 4, social: 12, viable: -4 }
-            },
-            optB: {
-              label: 'Opción B: Pausar actividades vespertinas',
-              desc: 'Reducir gastos operativos temporalmente sin usar créditos.',
-              cost: 0,
-              impact: { sustain: -4, social: -10, viable: 6 }
-            }
-          }
-        },
-        {
-          num: 4,
-          zone: 'Calle Principal y Talleres',
-          realId: 'real-zone-4',
-          lblId: 'lbl-4',
-          pinLeft: '78%',
-          pinTop: '58%',
-          avatar: '👨🏽‍💼',
-          speaker: 'Don Carlos · Comerciante local',
-          problem: 'Último semestre: necesitamos energía limpia en los talleres, cruces peatonales seguros y una red de comercio local fuerte para asegurar el futuro de la colonia.',
-          projects: [
-            {
-              id: 'solar_calle',
-              name: 'Techos Solares y Movilidad Peatonal',
-              cost: 60,
-              desc: 'Paneles fotovoltaicos en comercios, banquetas amplias, topes y cruces seguros.',
-              impact: { sustain: 20, social: 14, viable: 14 }
-            },
-            {
-              id: 'coop',
-              name: 'Cooperativa de Talleres Locales',
-              cost: 35,
-              desc: 'Capacitación financiera, mejora de fachadas y compras colectivas para negocios del barrio.',
-              impact: { sustain: 8, social: 12, viable: 16 }
-            },
-            {
-              id: 'cruces',
-              name: 'Cruces Seguros y Ciclovía Barrial',
-              cost: 25,
-              desc: 'Balizamiento vial, bolardos y estacionamiento para bicicletas frente a comercios.',
-              impact: { sustain: 10, social: 10, viable: 8 }
-            }
-          ],
-          dilemma: {
-            title: 'Interés de una cadena comercial externa',
-            desc: 'Una empresa grande ofrece comprar varios locales de la calle principal a buen precio, pero podría desplazar a los talleres tradicionales.',
-            optA: {
-              label: 'Opción A: Proteger el comercio local',
-              desc: 'Impulsar un pacto barrial con incentivos para talleres locales (-15 cr.).',
-              cost: 15,
-              impact: { sustain: 6, social: 14, viable: 8 }
-            },
-            optB: {
-              label: 'Opción B: Aceptar la inversión externa',
-              desc: 'Inyección rápida de dinero, pero se pierde identidad comunitaria.',
-              cost: 0,
-              impact: { sustain: -6, social: -12, viable: 14 }
-            }
-          }
-        }
-      ];
+    const EVENTS = [
+      {
+        title: "Lluvia Atípica de Verano",
+        desc: "Una tormenta intensa pone a prueba la infraestructura pluvial de Mirador del Sur. ¿Cómo respondes?",
+        options: [
+          { name: "Brigada de emergencia y limpieza inmediata", cost: 10, text: "Activas a vecinos y cuadrillas para despejar bocas de tormenta.", delta: { sost: 8, soc: 8, viab: -2 } },
+          { name: "Esperar al drenaje municipal", cost: 0, text: "No gastas créditos, pero el agua se estanca en calles bajas.", delta: { sost: -8, soc: -6, viab: 4 } }
+        ]
+      },
+      {
+        title: "Iniciativa Juvenil de Murales",
+        desc: "Estudiantes locales proponen pintar murales sobre la historia del barrio en las bardas del corredor.",
+        options: [
+          { name: "Financiar pinturas y materiales", cost: 10, text: "Fortalece la identidad y el tejido social de la colonia.", delta: { sost: 4, soc: 12, viab: 2 } },
+          { name: "Posponer para el siguiente semestre", cost: 0, text: "Conservas créditos, aunque disminuye el entusiasmo vecinal.", delta: { sost: 0, soc: -5, viab: 5 } }
+        ]
+      },
+      {
+        title: "Aumento en Costos de Materiales",
+        desc: "El precio del acero y concreto subió este semestre, presionando el presupuesto del proyecto.",
+        options: [
+          { name: "Usar materiales locales reciclados", cost: 8, text: "Solución innovadora de bajo impacto ambiental.", delta: { sost: 10, soc: 4, viab: 4 } },
+          { name: "Recortar alcance de obra", cost: 0, text: "Ahorras créditos pero sacrificas parte de la calidad.", delta: { sost: -4, soc: -4, viab: 6 } }
+        ]
+      }
+    ];
 
-      var state = {
+    let state = {};
+    let forceFullRealistic = false;
+    let modalMode = null;
+
+    function initGame() {
+      state = {
         semester: 1,
-        phase: 'diagnostic',
-        sustain: 50,
-        social: 50,
-        viable: 50,
-        budget: 100
+        credits: 100,
+        sost: 50,
+        soc: 50,
+        viab: 50,
+        completed: []
       };
-      var completedZones = [];
-      var forceFullRealistic = false;
-      var started = false;
-      var timers = [];
-      var activeModal = null;
+      forceFullRealistic = false;
+      document.getElementById("btn-toggle-view").textContent = "Ver Todo Realista";
+      document.getElementById("btn-toggle-view").classList.remove("active");
+      updateUI();
+      closeModal();
+    }
 
-      function byId(id) {
-        return document.getElementById(id);
-      }
+    function clamp(v) { return Math.max(0, Math.min(100, Math.round(v))); }
+    function getGlobal() { return Math.round((state.sost + state.soc + state.viab) / 3); }
 
-      function clamp(val, min, max) {
-        return Math.max(min, Math.min(max, Math.round(val)));
-      }
+    function updateUI() {
+      const global = getGlobal();
+      document.getElementById("hud-semester").textContent = `Semestre ${Math.min(state.semester, 4)} / 4`;
+      document.getElementById("hud-credits").textContent = `🪙 ${state.credits} cr.`;
+      document.getElementById("hud-global-val").textContent = global;
 
-      function clearAllTimers() {
-        for (var i = 0; i < timers.length; i++) {
-          clearTimeout(timers[i]);
+      // 10-segment bar
+      const segWrap = document.getElementById("hud-segments");
+      segWrap.innerHTML = "";
+      const activeCount = Math.round(global / 10);
+      for (let i = 0; i < 10; i++) {
+        const d = document.createElement("div");
+        d.className = "seg";
+        if (i < activeCount) {
+          d.classList.add("on");
+          if (global >= 75) d.classList.add("good");
+          else if (global < 45) d.classList.add("low");
         }
-        timers = [];
+        segWrap.appendChild(d);
       }
 
-      function schedule(fn, delay) {
-        var id = setTimeout(fn, delay);
-        timers.push(id);
-        return id;
+      // Sub-metrics
+      ["sost", "soc", "viab"].forEach(k => {
+        document.getElementById(`val-${k}`).textContent = state[k];
+        document.getElementById(`bar-${k}`).style.width = `${state[k]}%`;
+      });
+
+      // Realistic map layers
+      const fullEl = document.getElementById("real-zone-full");
+      if (forceFullRealistic) {
+        fullEl.classList.add("revealed");
+      } else {
+        fullEl.classList.remove("revealed");
       }
 
-      function calcGlobalScore() {
-        return Math.round((state.sustain + state.social + state.viable) / 3);
+      ZONES.forEach(z => {
+        const layer = document.getElementById(`real-zone-${z.id}`);
+        const pin = document.getElementById(`pin-${z.id}`);
+        const alert = document.getElementById(`alert-${z.id}`);
+        const isDone = state.completed.includes(z.id);
+        const isCurrent = state.semester === z.id && state.completed.length < 4;
+
+        layer.classList.toggle("revealed", isDone);
+        pin.classList.toggle("done", isDone);
+        pin.classList.toggle("active", isCurrent);
+        pin.classList.toggle("locked", !isCurrent);
+        alert.style.display = isCurrent ? "grid" : "none";
+      });
+
+      // Status bar message
+      const statusEl = document.getElementById("status-text");
+      if (state.completed.length < 4) {
+        const z = ZONES[state.semester - 1];
+        statusEl.innerHTML = `Haz clic en el pin pulsante <strong>!</strong> de <strong>${z.name}</strong> para elegir el proyecto del Semestre ${state.semester}. Meta: <strong>Bienestar Global ≥ 75</strong> con todos los indicadores ≥ 40.`;
+      } else {
+        statusEl.innerHTML = `¡Completaste los <strong>4 semestres</strong>! Bienestar Global final: <strong>${global}</strong>.`;
       }
+    }
 
-      function formatSigned(n) {
-        return (n >= 0 ? '+' : '') + n;
+    function openZoneModal(zoneId) {
+      if (zoneId !== state.semester || state.completed.includes(zoneId)) return;
+      const zone = ZONES.find(z => z.id === zoneId);
+      modalMode = "zone";
+      document.getElementById("modal-eyebrow").textContent = `Semestre ${state.semester} · Proyecto PAP`;
+      document.getElementById("modal-title").textContent = `${zone.id}. ${zone.name}`;
+      document.getElementById("modal-desc").textContent = zone.desc;
+      document.getElementById("modal-close").style.display = "block";
+      document.getElementById("modal-back").style.display = "inline-block";
+
+      const grid = document.getElementById("modal-options");
+      grid.innerHTML = "";
+
+      zone.options.forEach(opt => {
+        const card = document.createElement("div");
+        card.className = "option-card";
+        card.innerHTML = `
+          <div class="option-top">
+            <span class="option-name">${opt.name}</span>
+            <span class="option-cost">🪙 ${opt.cost} cr.</span>
+          </div>
+          <p class="option-text">${opt.text}</p>
+          <div class="deltas">
+            <span class="delta ${opt.delta.sost >= 0 ? 'pos' : 'neg'}">Sostenibilidad ${opt.delta.sost >= 0 ? '+' : ''}${opt.delta.sost}</span>
+            <span class="delta ${opt.delta.soc >= 0 ? 'pos' : 'neg'}">Social ${opt.delta.soc >= 0 ? '+' : ''}${opt.delta.soc}</span>
+            <span class="delta ${opt.delta.viab >= 0 ? 'pos' : 'neg'}">Viabilidad ${opt.delta.viab >= 0 ? '+' : ''}${opt.delta.viab}</span>
+          </div>
+        `;
+        card.addEventListener("click", () => applyProject(zone.id, opt));
+        grid.appendChild(card);
+      });
+
+      document.getElementById("modal-backdrop").classList.add("open");
+    }
+
+    function applyProject(zoneId, opt) {
+      if (state.credits < opt.cost) {
+        alert("No tienes suficientes créditos para esta opción.");
+        return;
       }
+      state.credits -= opt.cost;
+      state.sost = clamp(state.sost + opt.delta.sost);
+      state.soc = clamp(state.soc + opt.delta.soc);
+      state.viab = clamp(state.viab + opt.delta.viab);
+      state.completed.push(zoneId);
+      closeModal();
+      updateUI();
 
-      function buildSegments() {
-        var container = byId('global-segments');
-        if (!container) return;
-        container.innerHTML = '';
-        for (var i = 0; i < 10; i++) {
-          var seg = document.createElement('div');
-          seg.className = 'segment';
-          container.appendChild(seg);
-        }
-      }
-
-      function updateHUD() {
-        var globalScore = calcGlobalScore();
-        byId('hud-semester').textContent = 'Semestre ' + state.semester + ' / 4';
-        byId('hud-credits').textContent = '💰 ' + state.budget + ' cr.';
-        byId('hud-global-score').textContent = String(globalScore);
-
-        var segs = document.querySelectorAll('#global-segments .segment');
-        var filledCount = Math.round(globalScore / 10);
-        for (var i = 0; i < segs.length; i++) {
-          segs[i].className = 'segment';
-          if (i < filledCount) {
-            segs[i].classList.add('filled');
-            if (globalScore >= 75) segs[i].classList.add('high');
-            else if (globalScore < 40) segs[i].classList.add('low');
-          }
-        }
-
-        var metrics = [
-          { key: 'sustain', val: state.sustain, cls: 'sustain' },
-          { key: 'social', val: state.social, cls: 'social' },
-          { key: 'viable', val: state.viable, cls: 'viable' }
-        ];
-        metrics.forEach(function (m) {
-          var valEl = byId('val-' + m.key);
-          var barEl = byId('bar-' + m.key);
-          if (valEl) {
-            valEl.textContent = String(m.val);
-            valEl.classList.toggle('danger', m.val < 40);
-          }
-          if (barEl) {
-            barEl.style.width = m.val + '%';
-            barEl.className = 'metric-fill ' + (m.val < 40 ? 'low' : m.cls);
-          }
-        });
-      }
-
-      function updateMapState() {
-        var pin = byId('map-pin-btn');
-        var fullLayer = byId('real-zone-full');
-        if (fullLayer) fullLayer.classList.toggle('revealed', forceFullRealistic);
-
-        SEMESTERS.forEach(function (s) {
-          var realImg = byId(s.realId);
-          var lbl = byId(s.lblId);
-          var isDone = completedZones.indexOf(s.num) !== -1;
-          var isActive = s.num === state.semester && state.phase !== 'suspense' && state.phase !== 'finished' && state.phase !== 'gameover';
-
-          if (realImg) realImg.classList.toggle('revealed', isDone || forceFullRealistic);
-          if (lbl) {
-            lbl.classList.toggle('completed', isDone);
-            lbl.classList.toggle('active-zone', isActive && !isDone);
-            lbl.textContent = (isDone ? '✓ ' : s.num + ' • ') + s.zone;
-          }
-        });
-
-        if (!pin) return;
-        if (!started || state.phase === 'suspense' || state.phase === 'finished' || state.phase === 'gameover') {
-          pin.classList.add('hidden');
-          return;
-        }
-        var cur = SEMESTERS[state.semester - 1];
-        if (cur) {
-          pin.style.left = cur.pinLeft;
-          pin.style.top = cur.pinTop;
-          pin.classList.remove('hidden');
-        }
-      }
-
-      function spawnFloatingDeltas(dSustain, dSocial, dViable, dCred) {
-        var layer = byId('floating-deltas');
-        if (!layer) return;
-        var items = [];
-        if (dSustain) items.push({ text: formatSigned(dSustain) + ' Sostenibilidad', pos: dSustain > 0 });
-        if (dSocial) items.push({ text: formatSigned(dSocial) + ' Social', pos: dSocial > 0 });
-        if (dViable) items.push({ text: formatSigned(dViable) + ' Viabilidad', pos: dViable > 0 });
-        if (dCred) items.push({ text: formatSigned(dCred) + ' cr.', pos: dCred > 0 });
-
-        items.forEach(function (item, idx) {
-          var el = document.createElement('div');
-          el.className = 'delta-toast ' + (item.pos ? 'pos' : 'neg');
-          el.textContent = item.text;
-          el.style.top = (42 + idx * 7) + '%';
-          layer.appendChild(el);
-          schedule(function () {
-            if (el.parentNode) el.parentNode.removeChild(el);
-          }, 1900);
-        });
-      }
-
-      function setGuideBar(html, mode, buttons) {
-        var bar = byId('guide-bar');
-        var txt = byId('guide-text');
-        var actions = byId('guide-actions');
-        if (!bar || !txt || !actions) return;
-
-        bar.className = 'guide-bar' + (mode ? ' ' + mode : '');
-        txt.innerHTML = html;
-        actions.innerHTML = '';
-
-        if (Array.isArray(buttons)) {
-          buttons.forEach(function (b) {
-            var btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'btn ' + (b.cls || 'btn-primary');
-            btn.textContent = b.label;
-            btn.addEventListener('click', b.onClick);
-            actions.appendChild(btn);
-          });
-        }
-      }
-
-      function setMapFocused(focused) {
-        var wrapper = byId('map-wrapper');
-        if (wrapper) wrapper.classList.toggle('map-focused', focused);
-      }
-
-      function openModal(html, modalName) {
-        activeModal = modalName;
-        var card = byId('modal-card');
-        var backdrop = byId('modal-backdrop');
-        if (card) card.innerHTML = html;
-        if (backdrop) backdrop.classList.remove('hidden');
-        setMapFocused(true);
-      }
-
-      function closeModal() {
-        var backdrop = byId('modal-backdrop');
-        if (backdrop) backdrop.classList.add('hidden');
-        activeModal = null;
-        setMapFocused(false);
-      }
-
-      function startProjectFlow() {
-        started = true;
-        updateMapState();
-        setGuideBar(
-          'Haz clic en el pin <strong>!</strong> pulsante sobre <strong>Zona del Arroyo</strong> para abrir el diagnóstico del Semestre 1.',
-          '',
-          [{ label: 'Ver diagnóstico', cls: 'btn-primary', onClick: openDiagnosticModal }]
-        );
-      }
-
-      function openDiagnosticModal() {
-        if (!started) {
-          started = true;
-          updateMapState();
-        }
-        if (state.phase === 'suspense' || state.phase === 'finished' || state.phase === 'gameover') return;
-        var sem = SEMESTERS[state.semester - 1];
-        if (!sem) return;
-        state.phase = 'diagnostic';
-
-        openModal(
-          '<div class="modal-header">' +
-            '<div>' +
-              '<span class="modal-kicker">Semestre ' + sem.num + ' · Diagnóstico</span>' +
-              '<h2 class="modal-title">' + sem.zone + '</h2>' +
-            '</div>' +
-            '<div class="modal-close-group">' +
-              '<button class="icon-btn" id="btn-close-modal" type="button" aria-label="Cerrar">✕</button>' +
-            '</div>' +
-          '</div>' +
-          '<div class="modal-body">' +
-            '<div class="speaker-box">' +
-              '<div class="speaker-avatar">' + sem.avatar + '</div>' +
-              '<div>' +
-                '<div class="speaker-name">' + sem.speaker + '</div>' +
-                '<p>"' + sem.problem + '"</p>' +
-              '</div>' +
-            '</div>' +
-            '<div class="callout">Presupuesto disponible: <strong>' + state.budget + ' cr.</strong> Elige una de las 3 propuestas de Proyecto de Aplicación Profesional (PAP) para transformar esta zona.</div>' +
-          '</div>' +
-          '<div class="modal-footer">' +
-            '<button class="btn btn-ghost" id="btn-close-diag" type="button">Ver mapa</button>' +
-            '<button class="btn btn-primary" id="btn-to-projects" type="button">Elegir Proyecto PAP →</button>' +
-          '</div>',
-          'diagnostic'
-        );
-
-        byId('btn-close-modal').addEventListener('click', closeModal);
-        byId('btn-close-diag').addEventListener('click', closeModal);
-        byId('btn-to-projects').addEventListener('click', openProjectsModal);
-      }
-
-      function openProjectsModal() {
-        var sem = SEMESTERS[state.semester - 1];
-        if (!sem) return;
-        state.phase = 'projects';
-
-        var optionsHtml = '';
-        sem.projects.forEach(function (p) {
-          var canAfford = state.budget >= p.cost;
-          optionsHtml +=
-            '<button type="button" class="option-card" data-proj-id="' + p.id + '"' + (canAfford ? '' : ' disabled') + '>' +
-              '<div class="option-top">' +
-                '<span class="option-title">' + p.name + '</span>' +
-                '<span class="cost-tag">' + p.cost + ' cr.</span>' +
-              '</div>' +
-              '<p style="font-size:0.84rem;color:#334155;">' + p.desc + '</p>' +
-              '<div class="impact-row">' +
-                '<span class="impact-pill ' + (p.impact.sustain >= 0 ? 'pos' : 'neg') + '">Sostenibilidad ' + formatSigned(p.impact.sustain) + '</span>' +
-                '<span class="impact-pill ' + (p.impact.social >= 0 ? 'pos' : 'neg') + '">Social ' + formatSigned(p.impact.social) + '</span>' +
-                '<span class="impact-pill ' + (p.impact.viable >= 0 ? 'pos' : 'neg') + '">Viabilidad ' + formatSigned(p.impact.viable) + '</span>' +
-              '</div>' +
-            '</button>';
-        });
-
-        openModal(
-          '<div class="modal-header">' +
-            '<div>' +
-              '<span class="modal-kicker">Semestre ' + sem.num + ' · Proyectos PAP</span>' +
-              '<h2 class="modal-title">Elige tu intervención para ' + sem.zone + '</h2>' +
-            '</div>' +
-            '<div class="modal-close-group">' +
-              '<button class="icon-btn" id="btn-back-diag" type="button">← Volver</button>' +
-              '<button class="icon-btn" id="btn-close-modal" type="button" aria-label="Cerrar">✕</button>' +
-            '</div>' +
-          '</div>' +
-          '<div class="modal-body">' +
-            '<div style="font-size:0.85rem;">Presupuesto disponible: <strong>' + state.budget + ' cr.</strong></div>' +
-            '<div class="options-grid">' + optionsHtml + '</div>' +
-          '</div>',
-          'projects'
-        );
-
-        byId('btn-back-diag').addEventListener('click', openDiagnosticModal);
-        byId('btn-close-modal').addEventListener('click', closeModal);
-
-        var cards = document.querySelectorAll('[data-proj-id]');
-        for (var i = 0; i < cards.length; i++) {
-          cards[i].addEventListener('click', function () {
-            var pid = this.getAttribute('data-proj-id');
-            var project = sem.projects.find(function (x) { return x.id === pid; });
-            if (project) handleProjectDecision(project);
-          });
-        }
-      }
-
-      function handleProjectDecision(project) {
-        clearAllTimers();
-        closeModal();
-
-        var sem = SEMESTERS[state.semester - 1];
-        if (!sem) return;
-
-        state.budget = Math.max(0, state.budget - project.cost);
-        state.sustain = clamp(state.sustain + project.impact.sustain, 0, 100);
-        state.social = clamp(state.social + project.impact.social, 0, 100);
-        state.viable = clamp(state.viable + project.impact.viable, 0, 100);
-        spawnFloatingDeltas(project.impact.sustain, project.impact.social, project.impact.viable, -project.cost);
-
-        if (completedZones.indexOf(sem.num) === -1) {
-          completedZones.push(sem.num);
-        }
-
-        state.phase = 'suspense';
-        updateHUD();
-        updateMapState();
-
-        setGuideBar(
-          '<strong>Evaluando impacto en la comunidad...</strong>',
-          'warning',
-          null
-        );
-
-        schedule(function () {
-          state.phase = 'dilemma';
-          openDilemmaModal();
-        }, 1600);
-      }
-
-      function openDilemmaModal() {
-        var sem = SEMESTERS[state.semester - 1];
-        if (!sem) return;
-        var d = sem.dilemma;
-        var canAffordA = state.budget >= d.optA.cost;
-
-        openModal(
-          '<div class="modal-header">' +
-            '<div>' +
-              '<span class="modal-kicker">⚠️ Imprevisto de Semestre ' + sem.num + '</span>' +
-              '<h2 class="modal-title">' + d.title + '</h2>' +
-            '</div>' +
-            '<div class="modal-close-group">' +
-              '<button class="icon-btn" id="btn-close-modal" type="button" aria-label="Cerrar">✕</button>' +
-            '</div>' +
-          '</div>' +
-          '<div class="modal-body">' +
-            '<p>' + d.desc + '</p>' +
-            '<div class="options-grid">' +
-              '<button type="button" class="option-card" id="btn-opt-a"' + (canAffordA ? '' : ' disabled') + '>' +
-                '<div class="option-top">' +
-                  '<span class="option-title">' + d.optA.label + '</span>' +
-                  '<span class="cost-tag">' + (d.optA.cost ? d.optA.cost + ' cr.' : 'Gratis') + '</span>' +
-                '</div>' +
-                '<p style="font-size:0.84rem;color:#334155;">' + d.optA.desc + '</p>' +
-                '<div class="impact-row">' +
-                  '<span class="impact-pill ' + (d.optA.impact.sustain >= 0 ? 'pos' : 'neg') + '">Sost. ' + formatSigned(d.optA.impact.sustain) + '</span>' +
-                  '<span class="impact-pill ' + (d.optA.impact.social >= 0 ? 'pos' : 'neg') + '">Social ' + formatSigned(d.optA.impact.social) + '</span>' +
-                  '<span class="impact-pill ' + (d.optA.impact.viable >= 0 ? 'pos' : 'neg') + '">Viab. ' + formatSigned(d.optA.impact.viable) + '</span>' +
-                '</div>' +
-              '</button>' +
-              '<button type="button" class="option-card" id="btn-opt-b">' +
-                '<div class="option-top">' +
-                  '<span class="option-title">' + d.optB.label + '</span>' +
-                  '<span class="cost-tag">' + (d.optB.cost ? d.optB.cost + ' cr.' : 'Gratis') + '</span>' +
-                '</div>' +
-                '<p style="font-size:0.84rem;color:#334155;">' + d.optB.desc + '</p>' +
-                '<div class="impact-row">' +
-                  '<span class="impact-pill ' + (d.optB.impact.sustain >= 0 ? 'pos' : 'neg') + '">Sost. ' + formatSigned(d.optB.impact.sustain) + '</span>' +
-                  '<span class="impact-pill ' + (d.optB.impact.social >= 0 ? 'pos' : 'neg') + '">Social ' + formatSigned(d.optB.impact.social) + '</span>' +
-                  '<span class="impact-pill ' + (d.optB.impact.viable >= 0 ? 'pos' : 'neg') + '">Viab. ' + formatSigned(d.optB.impact.viable) + '</span>' +
-                '</div>' +
-              '</button>' +
-            '</div>' +
-          '</div>',
-          'dilemma'
-        );
-
-        byId('btn-close-modal').addEventListener('click', closeModal);
-        byId('btn-opt-a').addEventListener('click', function () { handleDilemmaDecision(d.optA); });
-        byId('btn-opt-b').addEventListener('click', function () { handleDilemmaDecision(d.optB); });
-      }
-
-      function handleDilemmaDecision(option) {
-        clearAllTimers();
-        closeModal();
-
-        state.budget = Math.max(0, state.budget - option.cost);
-        state.sustain = clamp(state.sustain + option.impact.sustain, 0, 100);
-        state.social = clamp(state.social + option.impact.social, 0, 100);
-        state.viable = clamp(state.viable + option.impact.viable, 0, 100);
-
-        spawnFloatingDeltas(option.impact.sustain, option.impact.social, option.impact.viable, -option.cost);
-        updateHUD();
-
-        if (state.sustain <= 0 || state.social <= 0 || state.viable <= 0) {
-          state.phase = 'gameover';
-          updateMapState();
-          setGuideBar('<strong>⚠️ Un indicador crítico llegó a 0.</strong> Fin del juego.', 'warning', null);
-          schedule(showResultsModal, 900);
-          return;
-        }
-
-        if (state.semester < 4) {
-          state.semester += 1;
-          state.budget += 45;
-          state.phase = 'diagnostic';
-          var nextSem = SEMESTERS[state.semester - 1];
-
-          updateHUD();
-          updateMapState();
-
-          setGuideBar(
-            '<strong>¡Imprevisto resuelto!</strong> Avanzaste al <strong>Semestre ' + state.semester + ' (+45 cr.)</strong>. Haz clic en el nuevo pin <strong>!</strong> sobre <strong>' + nextSem.zone + '</strong>.',
-            'success',
-            [{ label: 'Ver diagnóstico', cls: 'btn-primary', onClick: openDiagnosticModal }]
-          );
+      // Suspense pacing before surprise event or final evaluation
+      const toast = document.getElementById("suspense-toast");
+      toast.classList.add("show");
+      setTimeout(() => {
+        toast.classList.remove("show");
+        if (state.completed.length < 4) {
+          openEventModal();
         } else {
-          state.phase = 'finished';
-          updateMapState();
-          showResultsModal();
+          openResultModal();
         }
-      }
+      }, 1500);
+    }
 
-      function showResultsModal() {
-        var g = calcGlobalScore();
-        var isZeroFail = state.sustain <= 0 || state.social <= 0 || state.viable <= 0;
-        var won = !isZeroFail && g >= 75 && state.sustain >= 40 && state.social >= 40 && state.viable >= 40;
+    function openEventModal() {
+      const ev = EVENTS[(state.semester - 1) % EVENTS.length];
+      modalMode = "event";
+      document.getElementById("modal-eyebrow").textContent = "Imprevisto de Semestre";
+      document.getElementById("modal-title").textContent = ev.title;
+      document.getElementById("modal-desc").textContent = ev.desc;
+      document.getElementById("modal-close").style.display = "none";
+      document.getElementById("modal-back").style.display = "none";
 
-        openModal(
-          '<div class="modal-header">' +
-            '<div>' +
-              '<span class="modal-kicker">' + (won ? '🏆 Victoria' : '📊 Evaluación final') + '</span>' +
-              '<h2 class="modal-title">' + (won ? '¡Transformaste Mirador del Sur!' : (isZeroFail ? 'Game Over: crisis urbana' : 'Buen intento, aún puedes mejorar')) + '</h2>' +
-            '</div>' +
-            '<div class="modal-close-group">' +
-              '<button class="icon-btn" id="btn-close-modal" type="button" aria-label="Cerrar">✕</button>' +
-            '</div>' +
-          '</div>' +
-          '<div class="modal-body">' +
-            '<p>' + (won
-              ? 'Equilibraste impacto ambiental, cohesión comunitaria y viabilidad económica con un <strong>Bienestar Global de ' + g + '</strong>.'
-              : 'Para ganar necesitas <strong>Bienestar Global ≥ 75</strong> y todos los indicadores <strong>≥ 40</strong>.') +
-            '</p>' +
-            '<div class="summary-stats">' +
-              '<div class="stat-box"><div class="num">' + g + '</div><div class="lbl">Bienestar Global</div></div>' +
-              '<div class="stat-box"><div class="num">' + state.sustain + '</div><div class="lbl">Sostenibilidad</div></div>' +
-              '<div class="stat-box"><div class="num">' + state.social + '</div><div class="lbl">Social</div></div>' +
-              '<div class="stat-box"><div class="num">' + state.viable + '</div><div class="lbl">Viabilidad</div></div>' +
-            '</div>' +
-          '</div>' +
-          '<div class="modal-footer">' +
-            '<button class="btn btn-ghost" id="btn-view-map-end" type="button">Explorar mapa final</button>' +
-            '<button class="btn btn-gold" id="btn-play-again" type="button">Jugar de nuevo</button>' +
-          '</div>',
-          'results'
-        );
-
-        byId('btn-close-modal').addEventListener('click', closeModal);
-        byId('btn-view-map-end').addEventListener('click', closeModal);
-        byId('btn-play-again').addEventListener('click', resetGame);
-      }
-
-      function resetGame() {
-        clearAllTimers();
-        state = {
-          semester: 1,
-          phase: 'diagnostic',
-          sustain: 50,
-          social: 50,
-          viable: 50,
-          budget: 100
-        };
-        completedZones = [];
-        forceFullRealistic = false;
-        started = false;
-
-        var toggleBtn = byId('btn-toggle-view');
-        if (toggleBtn) toggleBtn.textContent = 'Ver Todo Realista';
-        closeModal();
-        updateHUD();
-        updateMapState();
-        setGuideBar(
-          'Meta: <strong>Bienestar Global ≥ 75</strong> con todos los indicadores <strong>≥ 40</strong>. Si algún indicador llega a <strong>0</strong>, ¡pierdes de inmediato!',
-          '',
-          [{ label: 'Iniciar Proyecto', cls: 'btn-gold', onClick: startProjectFlow }]
-        );
-      }
-
-      // Graceful remote image error handler + local FileReader fallback
-      var sketchImg = byId('layer-sketch');
-      var fallbackBanner = byId('fallback-banner');
-      var localInput = byId('local-map-input');
-      var localBtn = byId('btn-local-upload');
-
-      if (sketchImg && fallbackBanner) {
-        sketchImg.addEventListener('error', function () {
-          fallbackBanner.classList.add('visible');
-        });
-        sketchImg.addEventListener('load', function () {
-          fallbackBanner.classList.remove('visible');
-        });
-      }
-
-      function applyLocalImage(dataUrl) {
-        var ids = ['layer-sketch', 'real-zone-1', 'real-zone-2', 'real-zone-3', 'real-zone-4', 'real-zone-full'];
-        ids.forEach(function (id) {
-          var img = byId(id);
-          if (img) img.src = dataUrl;
-        });
-        if (fallbackBanner) fallbackBanner.classList.remove('visible');
-        updateMapState();
-      }
-
-      if (localBtn && localInput) {
-        localBtn.addEventListener('click', function () {
-          localInput.click();
-        });
-        localInput.addEventListener('change', function (e) {
-          var file = e.target && e.target.files ? e.target.files[0] : null;
-          if (!file || !file.type || file.type.indexOf('image/') !== 0) return;
-          var reader = new FileReader();
-          reader.onload = function (ev) {
-            if (ev && ev.target && typeof ev.target.result === 'string') {
-              applyLocalImage(ev.target.result);
-            }
-          };
-          reader.readAsDataURL(file);
-        });
-      }
-
-      // Toggle Full Realistic / Progressive View
-      var toggleViewBtn = byId('btn-toggle-view');
-      if (toggleViewBtn) {
-        toggleViewBtn.addEventListener('click', function () {
-          forceFullRealistic = !forceFullRealistic;
-          toggleViewBtn.textContent = forceFullRealistic ? 'Vista Progresiva' : 'Ver Todo Realista';
-          updateMapState();
-        });
-      }
-
-      // Pin & Zone Labels
-      var mapPin = byId('map-pin-btn');
-      if (mapPin) {
-        mapPin.addEventListener('click', openDiagnosticModal);
-      }
-
-      SEMESTERS.forEach(function (s) {
-        var lbl = byId(s.lblId);
-        if (lbl) {
-          lbl.addEventListener('click', function () {
-            if (state.phase === 'finished' || state.phase === 'gameover') showResultsModal();
-            else if (state.phase === 'dilemma') openDilemmaModal();
-            else if (state.phase === 'projects') openProjectsModal();
-            else openDiagnosticModal();
-          });
-        }
-      });
-
-      // Keyboard Escape support
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && activeModal) {
+      const grid = document.getElementById("modal-options");
+      grid.innerHTML = "";
+      ev.options.forEach(opt => {
+        const card = document.createElement("div");
+        card.className = "option-card";
+        card.innerHTML = `
+          <div class="option-top">
+            <span class="option-name">${opt.name}</span>
+            <span class="option-cost">🪙 ${opt.cost} cr.</span>
+          </div>
+          <p class="option-text">${opt.text}</p>
+          <div class="deltas">
+            <span class="delta ${opt.delta.sost >= 0 ? 'pos' : 'neg'}">Sostenibilidad ${opt.delta.sost >= 0 ? '+' : ''}${opt.delta.sost}</span>
+            <span class="delta ${opt.delta.soc >= 0 ? 'pos' : 'neg'}">Social ${opt.delta.soc >= 0 ? '+' : ''}${opt.delta.soc}</span>
+            <span class="delta ${opt.delta.viab >= 0 ? 'pos' : 'neg'}">Viabilidad ${opt.delta.viab >= 0 ? '+' : ''}${opt.delta.viab}</span>
+          </div>
+        `;
+        card.addEventListener("click", () => {
+          state.credits = Math.max(0, state.credits - opt.cost);
+          state.sost = clamp(state.sost + opt.delta.sost);
+          state.soc = clamp(state.soc + opt.delta.soc);
+          state.viab = clamp(state.viab + opt.delta.viab);
+          state.semester += 1;
           closeModal();
-        }
+          updateUI();
+        });
+        grid.appendChild(card);
       });
 
-      buildSegments();
-      resetGame();
+      document.getElementById("modal-backdrop").classList.add("open");
+    }
+
+    function openResultModal() {
+      const global = getGlobal();
+      const won = global >= 75 && state.sost >= 40 && state.soc >= 40 && state.viab >= 40;
+      modalMode = "result";
+      document.getElementById("modal-eyebrow").textContent = "Evaluación Final · Semestre 4";
+      document.getElementById("modal-title").textContent = won ? "🏆 ¡Mirador del Sur Transformado!" : "⚠️ Transformación Parcial";
+      document.getElementById("modal-desc").textContent = won
+        ? `Lograste un Bienestar Global de ${global} puntos manteniendo todos los indicadores equilibrados. La colonia completó su transición de boceto a realidad sustentable.`
+        : `Alcanzaste un Bienestar Global de ${global} puntos (meta: ≥ 75 con cada indicador ≥ 40). Puedes reiniciar para probar otra estrategia PAP.`;
+
+      document.getElementById("modal-close").style.display = "block";
+      document.getElementById("modal-back").style.display = "none";
+
+      const grid = document.getElementById("modal-options");
+      grid.innerHTML = `
+        <div class="option-card" style="cursor:default; background:#f8fafc;">
+          <div class="deltas" style="justify-content:center; gap:10px;">
+            <span class="delta pos">Bienestar Global: ${global}</span>
+            <span class="delta">Sostenibilidad: ${state.sost}</span>
+            <span class="delta">Social: ${state.soc}</span>
+            <span class="delta">Viabilidad: ${state.viab}</span>
+            <span class="delta">Créditos restantes: ${state.credits}</span>
+          </div>
+        </div>
+      `;
+
+      const footer = document.getElementById("modal-footer");
+      footer.innerHTML = `<button class="btn-primary" type="button" onclick="initGame()">↺ Jugar de nuevo</button>`;
+      document.getElementById("modal-backdrop").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modal-backdrop").classList.remove("open");
+      if (modalMode === "result") {
+        document.getElementById("modal-footer").innerHTML = `<button class="btn-secondary" id="modal-back" type="button">← Volver al mapa</button>`;
+        document.getElementById("modal-back").addEventListener("click", closeModal);
+      }
+      modalMode = null;
+    }
+
+    // Event listeners
+    document.querySelectorAll(".hotspot").forEach(btn => {
+      btn.addEventListener("click", () => openZoneModal(Number(btn.dataset.zone)));
     });
+
+    document.getElementById("btn-toggle-view").addEventListener("click", () => {
+      forceFullRealistic = !forceFullRealistic;
+      const btn = document.getElementById("btn-toggle-view");
+      btn.textContent = forceFullRealistic ? "Vista Progresiva" : "Ver Todo Realista";
+      btn.classList.toggle("active", forceFullRealistic);
+      updateUI();
+    });
+
+    document.getElementById("btn-reset").addEventListener("click", initGame);
+    document.getElementById("modal-close").addEventListener("click", () => { if (modalMode !== "event") closeModal(); });
+    document.getElementById("modal-back").addEventListener("click", closeModal);
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && modalMode && modalMode !== "event") closeModal();
+    });
+
+    initGame();
   </script>
 </body>
 </html>
